@@ -3,203 +3,575 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Warisan & Aset Pusaka Keluarga</title>
+    <title>PASTIKAN | Pusaka &amp; Aset Keluarga Terintegrasi &amp; Transparan</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- Pustaka Chart.js untuk kurva (tidak diubah) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+
+    <!-- [1] KUMPULAN IKON: gambar kecil yang dipanggil dengan <use href="#nama-ikon"> -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+        <symbol id="i-lambang" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M16 24l8-7 8 7"/><path d="M18 23v8h12v-8"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+        <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+        <symbol id="i-scale" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><line x1="7" y1="21" x2="17" y2="21"/><line x1="5" y1="7" x2="19" y2="7"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+        <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M11 3L8 9l4 13 4-13-3-6"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+    </svg>
 
     <!-- Skip Link untuk Aksesibilitas -->
     <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
     <div class="dashboard-wrapper">
-        
-        <!-- SIDEBAR MENU -->
+
+        <!-- [2] SIDEBAR: Ramping & Minimalis -->
         <aside class="sidebar">
-            <div class="sidebar-brand">
-                <h2>WarisanPusaka</h2>
+
+            <!-- [2a] Logo PASTIKAN tetap di atas -->
+            <div class="merek">
+                <svg class="ic merek-lambang" aria-hidden="true"><use href="#i-lambang"/></svg>
+                <h2 class="merek-nama">PASTIKAN</h2>
             </div>
 
-            <nav class="sidebar-nav">
-                <a href="#" class="active">Beranda Utama</a>
-                <a href="#">Daftar Aset & Surat</a>
-                <a href="#">Pembagian Saham</a>
-                <a href="#">Pengajuan Pencairan</a>
-                <a href="#">Hukum & Regulasi</a>
-                <a href="#">Kotak Sanggahan</a>
+            <!-- [2b] Tombol Beranda tepat di bawah logo, dengan menu lain yang tersembunyi (muncul saat di-hover/klik) -->
+            <nav class="sidebar-nav" aria-label="Menu utama">
+                <div class="menu-beranda-wrapper">
+                    <a href="#beranda" data-page="beranda" class="active" aria-current="page">
+                        <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Beranda</span>
+                    </a>
+                    <!-- Menu lain yang disembunyikan dan muncul interaktif -->
+                    <div class="menu-dropdown-tersembunyi">
+                        <a href="#data-aset" data-page="data-aset"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span>Data Aset</span></a>
+                        <a href="#riwayat" data-page="riwayat"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Riwayat Pengelolaan</span></a>
+                        <a href="#laporan" data-page="laporan"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>Laporan</span></a>
+                        <a href="#hukum" data-page="hukum"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><span>Hukum &amp; Regulasi</span></a>
+                        <a href="#pengaturan" data-page="pengaturan"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Pengaturan</span></a>
+                    </div>
+                </div>
             </nav>
+
+            <!-- [2c] Bagian bawah: Gambar Rumah Pusaka Dikembalikan, Riwayat Akses, About, dan Keluar -->
+            <div class="sidebar-bawah">
+                <svg class="ilustrasi" viewBox="0 0 220 120" aria-hidden="true">
+                    <path d="M10 108H210"/>
+                    <path d="M72 50L110 28L148 50Z"/>
+                    <path d="M40 76L72 54H148L180 76Z"/>
+                    <rect x="56" y="76" width="108" height="28"/>
+                    <rect x="102" y="84" width="16" height="20"/>
+                    <rect x="66" y="84" width="14" height="12"/>
+                    <rect x="140" y="84" width="14" height="12"/>
+                    <path d="M96 104H124M92 108H128"/>
+                    <circle cx="24" cy="80" r="14"/><path d="M24 94V108"/>
+                    <circle cx="196" cy="84" r="12"/><path d="M196 96V108"/>
+                </svg>
+
+                <button type="button" id="btn-historis" class="btn-historis" hidden
+                        aria-label="Lihat riwayat akses pengunjung (khusus Admin Notaris)" title="Riwayat Akses (khusus Admin Notaris)">
+                    <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Riwayat Akses</span>
+                </button>
+
+                <!-- Tombol About tambahan di bawah riwayat akses -->
+                <button type="button" id="btn-about" class="btn-about-sidebar">
+                    <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span>
+                </button>
+
+                <button type="button" id="btn-keluar" class="logout">
+                    <svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg><span>Keluar</span>
+                </button>
+            </div>
         </aside>
 
-        <!-- KONTEN UTAMA -->
+        <!-- KONTEN UTAMA (Full-width / Memenuhi ruang kosong) -->
         <div class="main-container">
-            
-            <!-- TOP BAR (Simulasi Login / Info User) -->
+
+            <!-- [3] TOPBAR: Sambutan, Pencarian, Ganti Tema, Peran Admin, Tombol Masuk -->
             <header class="topbar">
-                <div class="welcome-text">
-                    <h1>Dashboard Transparansi Aset Keluarga</h1>
-                    <p>Selamat datang, dipantau di bawah pengawasan Notaris.</p>
+                <div class="topbar-welcome">
+                    <span class="welcome-title">Portal Warisan &amp; Aset Pusaka Keluarga</span>
+                </div>
+                <div class="search-global">
+                    <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                    <label for="cari-global" class="sr-only">Cari aset</label>
+                    <input type="search" id="cari-global" placeholder="Cari nama aset atau kategori...">
                 </div>
                 <div class="user-profile">
-                    <button id="theme-button" type="button" style="padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text-main); cursor: pointer;">
-                        Ganti Tema 🌓
-                    </button>
-                    <span class="role-badge">Peran: Kepala Keluarga</span>
-                    <div class="avatar-placeholder" aria-label="Foto Profil Pengguna"></div>
+                    <button id="theme-button" type="button" class="btn-ghost">🌓</button>
+                    <span class="role-badge">Peran: Memuat...</span>
+                    <button id="btn-masuk" type="button" class="btn-primary kecil">Masuk</button>
+                    <div class="avatar-placeholder" role="img" aria-label="Foto Profil Pengguna"></div>
                 </div>
             </header>
 
-            <main id="main-content" class="content-grid">
-                
-                <!-- KOTAK 1: Ringkasan Nilai Aset (Grid Card) -->
-                <section class="card summary-card">
-                    <h2>Total Valuasi Aset</h2>
-                    <div class="stat-number">Rp 12.500.000.000</div>
-                    <p class="stat-desc">Terdiri dari tanah, properti, emas, harta pusaka keluarga, barang peninggalan dan saham perusahaan keluarga.</p>
-                </section>
+            <main id="main-content">
 
-                <!-- KOTAK 2: Status Akses & Keamanan -->
-                <section class="card security-card">
-                    <h2>Status Keamanan Akun</h2>
-                    <ul>
-                        <li>Metode Login: Terverifikasi (PIN Unik Aktif)</li>
-                        <li>Hak Edit: <strong class="restricted">Terkunci (Hanya Notaris atas Izin)</strong></li>
-                    </ul>
-                </section>
+                <!-- [4] HALAMAN BERANDA -->
+                <section class="page" id="page-beranda" aria-labelledby="h-beranda">
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-beranda">Dashboard Transparansi Aset Keluarga</h1>
+                            <p>Selamat datang, dipantau di bawah pengawasan Notaris.</p>
+                        </div>
+                    </div>
 
-                <!-- KOTAK 3: Rincian Pembagian Warisan & Saham -->
-                <section class="card wide-card">
-                    <h2>Rincian Pembagian Warisan (Kasus Almarhum Kakek & Almarhumah Nenek)</h2>
-                    <p>Harta peninggalan lintas generasi yang belum terbagi dan teridentifikasi menjadi objek sengketa:</p>
-                    <div class="share-bars">
-                        <div class="bar-item">
-                            <span>Almarhum Kakek & Almarhumah Nenek (Punya Harta Bersama Belum Terbagi) - 30%</span>
-                            <div class="progress-bar"><div class="fill" style="width: 30%; background-color: #dc2626;"></div></div>
+                    <!-- 4a. Empat kartu ringkasan -->
+                    <div class="stat-row">
+                        <article class="stat">
+                            <span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span>
+                            <div>
+                                <p class="stat-label">Total Valuasi Aset</p>
+                                <p class="stat-number">Rp 12.500.000.000</p>
+                                <p class="stat-desc">Tanah, properti, emas, pusaka, dan saham keluarga.</p>
+                            </div>
+                        </article>
+                        <article class="stat">
+                            <span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span>
+                            <div>
+                                <p class="stat-label">Jumlah Aset</p>
+                                <p class="stat-number" id="stat-jumlah">-</p>
+                                <p class="stat-desc">Tercatat di inventaris.</p>
+                            </div>
+                        </article>
+                        <article class="stat">
+                            <span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+                            <div>
+                                <p class="stat-label">Ahli Waris</p>
+                                <p class="stat-number">5 Orang</p>
+                                <p class="stat-desc">Anak almarhum Kakek &amp; almarhumah Nenek.</p>
+                            </div>
+                        </article>
+                        <article class="stat">
+                            <span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                            <div>
+                                <p class="stat-label">Status Keamanan</p>
+                                <p class="stat-number">Aman</p>
+                                <p class="stat-desc">PIN unik aktif, hak edit terkunci.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- 4b. Grafik tren -->
+                    <section class="card" aria-labelledby="h-tren">
+                        <div class="card-head">
+                            <div>
+                                <h2 id="h-tren">Tren Valuasi Aset Keluarga (5 Tahun ke Belakang &amp; Proyeksi)</h2>
+                                <p class="stat-desc">Grafik fluktuasi harga tanah, properti, dan barang pusaka lintas tahun.</p>
+                            </div>
+                            <div class="tabs" role="group" aria-label="Rentang data grafik">
+                                <button type="button" class="chip active" data-rentang="semua" aria-pressed="true">Dengan Proyeksi</button>
+                                <button type="button" class="chip" data-rentang="aktual" aria-pressed="false">Aktual</button>
+                            </div>
                         </div>
-                        <div class="bar-item">
-                            <span>Ahli Waris 1 (Anak Pertama) - 14%</span>
-                            <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
+                        <div class="chart-box">
+                            <canvas id="valuasiChart" role="img" aria-label="Grafik tren valuasi aset keluarga"></canvas>
                         </div>
-                        <div class="bar-item">
-                            <span>Ahli Waris 2 (Anak Kedua) - 14%</span>
-                            <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
-                        </div>
-                        <div class="bar-item">
-                            <span>Ahli Waris 3 (Anak Ketiga) - 14%</span>
-                            <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
-                        </div>
-                        <div class="bar-item">
-                            <span>Ahli Waris 4 (Anak Keempat) - 14%</span>
-                            <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
-                        </div>
-                        <div class="bar-item">
-                            <span>Ahli Waris 5 (Anak Kelima) - 14%</span>
-                            <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
-                        </div>
+                    </section>
+
+                    <!-- 4c. Tiga kotak: daftar aset, donat distribusi, aktivitas -->
+                    <div class="grid-3">
+                        <section class="card" aria-labelledby="h-pusaka">
+                            <div class="card-head">
+                                <h2 id="h-pusaka">Daftar Aset Pusaka</h2>
+                                <a class="btn-link" href="#data-aset">Lihat Semua →</a>
+                            </div>
+                            <ul id="daftar-pusaka" class="list-pusaka"></ul>
+                        </section>
+
+                        <section class="card" aria-labelledby="h-donut">
+                            <h2 id="h-donut">Distribusi Jenis Aset</h2>
+                            <div class="donut-wrap">
+                                <div class="donut" id="donut" role="img" aria-label="Diagram distribusi jenis aset">
+                                    <div class="donut-isi"><strong id="donut-total">0</strong><small>Aset</small></div>
+                                </div>
+                                <ul class="legenda" id="donut-legenda"></ul>
+                            </div>
+                        </section>
+
+                        <section class="card" aria-labelledby="h-aktivitas">
+                            <div class="card-head">
+                                <h2 id="h-aktivitas">Aktivitas Terbaru</h2>
+                                <a class="btn-link" href="#riwayat">Lihat Semua →</a>
+                            </div>
+                            <ol id="aktivitas" class="timeline"></ol>
+                        </section>
                     </div>
                 </section>
 
-                <!-- KOTAK 4: Form Pendataan & Validasi Aset (Modul 6) -->
-                <section class="card form-card">
-                    <h2>Form Pendataan & Validasi Aset</h2>
-                    <form id="form-alat" novalidate>
-                        <div class="form-group" style="margin-bottom: 1rem;">
-                            <label for="nama">Nama Alat / Aset:</label>
-                            <input type="text" id="nama" name="nama" required minlength="3" placeholder="Masukkan nama aset" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; background-color: var(--bg-main); color: var(--text-main);">
-                            <small id="error-nama" class="error" style="color: #dc2626; display: block; margin-top: 0.25rem;"></small>
+                <!-- [5] HALAMAN DATA ASET -->
+                <section class="page" id="page-data-aset" aria-labelledby="h-data-aset" hidden>
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-data-aset">Data Aset</h1>
+                            <p>Kelola dan pantau seluruh aset pusaka keluarga dengan mudah.</p>
                         </div>
-
-                        <div class="form-group" style="margin-bottom: 1rem;">
-                            <label for="kategori">Kategori:</label>
-                            <select id="kategori" name="kategori" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; background-color: var(--bg-main); color: var(--text-main);">
-                                <option value="">Pilih Kategori...</option>
-                                <option value="Tanah & Properti">Tanah & Properti</option>
-                                <option value="Barang Pusaka">Barang Pusaka</option>
-                                <option value="Saham & Surat Berharga">Saham & Surat Berharga</option>
-                            </select>
-                            <small id="error-kategori" class="error" style="color: #dc2626; display: block; margin-top: 0.25rem;"></small>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 1rem;">
-                            <label for="jumlah">Jumlah:</label>
-                            <input type="number" id="jumlah" name="jumlah" required min="0" placeholder="Masukkan jumlah" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; background-color: var(--bg-main); color: var(--text-main);">
-                            <small id="error-jumlah" class="error" style="color: #dc2626; display: block; margin-top: 0.25rem;"></small>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 1rem;">
-                            <label for="kondisi">Kondisi:</label>
-                            <select id="kondisi" name="kondisi" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; background-color: var(--bg-main); color: var(--text-main);">
-                                <option value="">Pilih Kondisi...</option>
-                                <option value="Baik">Baik</option>
-                                <option value="Perlu Cek">Perlu Cek</option>
-                            </select>
-                            <small id="error-kondisi" class="error" style="color: #dc2626; display: block; margin-top: 0.25rem;"></small>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 1rem;">
-                            <label for="tanggal">Tanggal Perolehan:</label>
-                            <input type="date" id="tanggal" name="tanggal" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; background-color: var(--bg-main); color: var(--text-main);">
-                            <small id="error-tanggal" class="error" style="color: #dc2626; display: block; margin-top: 0.25rem;"></small>
-                        </div>
-
-                        <button type="submit" style="padding: 0.75rem 1.5rem; border-radius: 0.75rem; border: none; background: #2563eb; color: white; cursor: pointer; font-weight: bold;">Simpan Data Aset</button>
-                        <p id="form-status" style="margin-top: 1rem; font-weight: bold;"></p>
-                    </form>
-                </section>
-
-                <!-- Bagian Interaktif Modul 5 -->
-                <section class="card panel-interaktif">
-                    <h2>Manajemen Aset & Filter</h2>
- 
-                    <!-- Kotak Pencarian -->
-                    <div style="margin-bottom: 1rem;">
-                        <input type="text" id="input-pencarian" placeholder="Cari nama aset..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.75rem; background-color: var(--bg-main); color: var(--text-main);" />
+                        <button type="button" id="btn-tambah" class="btn-primary" aria-expanded="false" aria-controls="panel-tambah">+ Tambah Aset</button>
                     </div>
 
-                    <!-- Tombol Filter Kondisi -->
-                    <div class="filter-group" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
-                        <button type="button" data-filter="Semua" style="padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text-main); cursor: pointer;">Semua</button>
-                        <button type="button" data-filter="Baik" style="padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text-main); cursor: pointer;">Baik</button>
-                        <button type="button" data-filter="Perlu Cek" style="padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text-main); cursor: pointer;">Perlu Cek</button>
-                    </div>
-                </section>
-
-                <!-- Container Tempat Render Dinamis -->
-                <section class="card wide-card">
-                    <h2>Daftar Inventaris Aset (Render DOM Dinamis)</h2>
-                    <div id="daftar-alat" class="grid-aset" style="margin-top: 1rem; display: grid; gap: 1rem;"></div>
-                </section>
-
-                <!-- KOTAK 5: Integrasi REST API (Modul 7) -->
-                <section class="card wide-card">
-                    <h2>Integrasi REST API (Data Pengguna / Ahli Waris Eksternal)</h2>
-                    <p>Mengambil data secara asynchronous menggunakan Fetch, JSON, dan async/await.</p>
-                    
-                    <!-- Tombol Kontrol & Status -->
-                    <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; align-items: center;">
-                        <button id="btn-load-api" type="button" style="padding: 0.5rem 1rem; border-radius: 0.5rem; border: none; background: #2563eb; color: white; cursor: pointer; font-weight: bold;">Muat Data API</button>
-                        <button id="btn-retry" type="button" style="display: none; padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text-main); cursor: pointer;">Coba Lagi (Retry)</button>
+                    <!-- 5a. Ringkasan angka -->
+                    <div class="stat-row">
+                        <article class="stat"><span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><div><p class="stat-label">Total Aset</p><p class="stat-number" id="st-total">-</p></div></article>
+                        <article class="stat"><span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><p class="stat-label">Aset Aktif (Baik)</p><p class="stat-number" id="st-baik">-</p></div></article>
+                        <article class="stat"><span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><div><p class="stat-label">Dalam Pengawasan</p><p class="stat-number" id="st-cek">-</p></div></article>
+                        <article class="stat"><span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><div><p class="stat-label">Total Unit</p><p class="stat-number" id="st-unit">-</p></div></article>
                     </div>
 
-                    <!-- Pesan Status / Loading / Error -->
-                    <p id="api-message" style="font-weight: bold; margin-bottom: 0.5rem;"></p>
+                    <!-- 5b. Form pendataan -->
+                    <section id="panel-tambah" class="card" aria-labelledby="h-form" hidden>
+                        <h2 id="h-form">Form Pendataan &amp; Validasi Aset</h2>
+                        <form id="form-alat" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="nama">Nama Alat / Aset:</label>
+                                    <input type="text" id="nama" name="nama" required minlength="3" placeholder="Masukkan nama aset">
+                                    <small id="error-nama" class="error"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="kategori">Kategori:</label>
+                                    <select id="kategori" name="kategori" required>
+                                        <option value="">Pilih Kategori...</option>
+                                        <option value="Tanah & Properti">Tanah &amp; Properti</option>
+                                        <option value="Barang Pusaka">Barang Pusaka</option>
+                                        <option value="Saham & Surat Berharga">Saham &amp; Surat Berharga</option>
+                                    </select>
+                                    <small id="error-kategori" class="error"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="jumlah">Jumlah:</label>
+                                    <input type="number" id="jumlah" name="jumlah" required min="0" placeholder="Masukkan jumlah">
+                                    <small id="error-jumlah" class="error"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="kondisi">Kondisi:</label>
+                                    <select id="kondisi" name="kondisi" required>
+                                        <option value="">Pilih Kondisi...</option>
+                                        <option value="Baik">Baik</option>
+                                        <option value="Perlu Cek">Perlu Cek</option>
+                                    </select>
+                                    <small id="error-kondisi" class="error"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tanggal">Tanggal Perolehan:</label>
+                                    <input type="date" id="tanggal" name="tanggal" required>
+                                    <small id="error-tanggal" class="error"></small>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Simpan Data Aset</button>
+                            <p id="form-status"></p>
+                        </form>
+                    </section>
 
-                    <!-- Daftar Hasil Fetch API -->
-                    <ul id="api-output" style="list-style-type: disc; padding-left: 1.5rem; display: grid; gap: 0.5rem;"></ul>
+                    <!-- 5c. Pencarian & filter kondisi -->
+                    <section class="card panel-interaktif" aria-labelledby="h-filter">
+                        <h2 id="h-filter">Manajemen Aset &amp; Filter</h2>
+                        <div class="form-group">
+                            <label for="input-pencarian" class="sr-only">Cari nama aset</label>
+                            <input type="text" id="input-pencarian" placeholder="Cari nama aset...">
+                        </div>
+                        <div class="filter-group tabs" role="group" aria-label="Filter kondisi aset">
+                            <button type="button" class="chip active" data-filter="Semua" aria-pressed="true">Semua</button>
+                            <button type="button" class="chip" data-filter="Baik" aria-pressed="false">Baik</button>
+                            <button type="button" class="chip" data-filter="Perlu Cek" aria-pressed="false">Perlu Cek</button>
+                        </div>
+                    </section>
+
+                    <!-- 5d. Tempat kartu aset dirender -->
+                    <section class="card" aria-labelledby="h-inventaris">
+                        <h2 id="h-inventaris">Daftar Inventaris Aset</h2>
+                        <div id="daftar-alat" class="grid-aset"></div>
+                    </section>
+                </section>
+
+                <!-- [6] HALAMAN RIWAYAT PENGELOLAAN -->
+                <section class="page" id="page-riwayat" aria-labelledby="h-riwayat" hidden>
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-riwayat">Riwayat Pengelolaan</h1>
+                            <p>Daftar aktivitas pengelolaan aset pusaka keluarga.</p>
+                        </div>
+                    </div>
+
+                    <section class="card" aria-labelledby="h-tabel-aktivitas">
+                        <h2 id="h-tabel-aktivitas">Aktivitas Pengelolaan</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <caption class="sr-only">Aktivitas pengelolaan terbaru</caption>
+                                <thead><tr><th scope="col">Waktu</th><th scope="col">Aktivitas</th><th scope="col">Oleh</th></tr></thead>
+                                <tbody id="tabel-aktivitas"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="card" aria-labelledby="h-warisan">
+                        <h2 id="h-warisan">Rincian Pembagian Warisan (Kasus Almarhum Kakek &amp; Almarhumah Nenek)</h2>
+                        <p class="stat-desc">Harta peninggalan lintas generasi yang belum terbagi dan teridentifikasi menjadi objek sengketa:</p>
+                        <div class="share-bars">
+                            <div class="bar-item">
+                                <span>Almarhum Kakek &amp; Almarhumah Nenek (Punya Harta Bersama Belum Terbagi) - 30%</span>
+                                <div class="progress-bar"><div class="fill merah" style="width: 30%;"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <span>Ahli Waris 1 (Anak Pertama) - 14%</span>
+                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <span>Ahli Waris 2 (Anak Kedua) - 14%</span>
+                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <span>Ahli Waris 3 (Anak Ketiga) - 14%</span>
+                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <span>Ahli Waris 4 (Anak Keempat) - 14%</span>
+                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <span>Ahli Waris 5 (Anak Kelima) - 14%</span>
+                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- [7] HALAMAN LAPORAN -->
+                <section class="page" id="page-laporan" aria-labelledby="h-laporan" hidden>
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-laporan">Laporan (Kotak Sanggahan)</h1>
+                            <p>Ajukan laporan atau sanggahan. Laporan melewati izin Kepala Keluarga, lalu persetujuan Notaris.</p>
+                        </div>
+                    </div>
+
+                    <ol class="alur" aria-label="Alur laporan">
+                        <li><span class="no">1</span><div><strong>Laporan diajukan</strong><small>Anggota atau Kepala Keluarga mengisi laporan.</small></div></li>
+                        <li><span class="no">2</span><div><strong>Izin Kepala Keluarga</strong><small>Memberi izin atau menolak. Laporan dari Kepala Keluarga otomatis berizin.</small></div></li>
+                        <li><span class="no">3</span><div><strong>Persetujuan Notaris</strong><small>Admin menyetujui laporan yang sudah berizin.</small></div></li>
+                    </ol>
+
+                    <div class="cta" id="cta-laporan">
+                        <div class="cta-teks">
+                            <strong>Ajukan sanggahan atau laporan baru</strong>
+                            <p>Sampaikan keluhan, sanggahan, atau laporan dengan jelas.</p>
+                        </div>
+                        <button type="button" id="btn-buat-laporan" class="btn-primary" aria-expanded="false" aria-controls="panel-laporan">Buat Laporan +</button>
+                    </div>
+
+                    <div class="cta cta-admin" id="info-admin-laporan" hidden>
+                        <svg class="ic besar-kecil" aria-hidden="true"><use href="#i-shield"/></svg>
+                        <div class="cta-teks">
+                            <strong>Anda masuk sebagai Admin (Notaris)</strong>
+                            <p>Admin tidak membuat laporan. Anda menyetujui laporan yang sudah mendapat izin Kepala Keluarga.</p>
+                        </div>
+                    </div>
+
+                    <section id="panel-laporan" class="card" aria-labelledby="h-form-laporan" hidden>
+                        <h2 id="h-form-laporan">Form Laporan / Sanggahan</h2>
+                        <form id="form-laporan" novalidate>
+                            <div class="form-group">
+                                <label for="jenis-laporan">Jenis Laporan:</label>
+                                <select id="jenis-laporan">
+                                    <option value="">Pilih jenis laporan...</option>
+                                    <option>Sanggahan Pembagian Warisan</option>
+                                    <option>Sanggahan Nilai Aset</option>
+                                    <option>Laporan Dugaan Penyalahgunaan</option>
+                                    <option>Laporan Kerusakan Aset</option>
+                                </select>
+                                <small id="error-jenis-laporan" class="error"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="isi-laporan">Uraian (minimal 10 karakter):</label>
+                                <textarea id="isi-laporan" rows="4" placeholder="Jelaskan sanggahan atau laporan Anda"></textarea>
+                                <small id="error-isi-laporan" class="error"></small>
+                            </div>
+                            <button type="submit" class="btn-primary">Kirim Laporan</button>
+                        </form>
+                    </section>
+
+                    <section class="card" aria-label="Daftar laporan">
+                        <div class="table-wrap">
+                            <table>
+                                <caption class="sr-only">Daftar laporan dan sanggahan</caption>
+                                <thead>
+                                    <tr><th scope="col">Tanggal</th><th scope="col">Jenis Laporan</th><th scope="col">Pelapor</th><th scope="col">Status</th><th scope="col">Aksi</th></tr>
+                                </thead>
+                                <tbody id="tabel-laporan"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- [8] HALAMAN HUKUM & REGULASI -->
+                <section class="page" id="page-hukum" aria-labelledby="h-hukum" hidden>
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-hukum">Hukum &amp; Regulasi</h1>
+                            <p>Akses informasi hukum dan regulasi negara Indonesia terkait warisan dan aset.</p>
+                        </div>
+                    </div>
+
+                    <section id="panel-regulasi" class="card" aria-labelledby="h-form-reg" hidden>
+                        <h2 id="h-form-reg">Tambah Regulasi</h2>
+                        <p class="stat-desc">Masukkan hukum negara Indonesia (undang-undang, peraturan pemerintah, dan sejenisnya).</p>
+                        <form id="form-regulasi" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="reg-jenis">Jenis:</label>
+                                    <select id="reg-jenis">
+                                        <option value="">Pilih jenis...</option>
+                                        <option>Undang-Undang</option>
+                                        <option>Peraturan Pemerintah</option>
+                                        <option>Peraturan Presiden</option>
+                                        <option>Peraturan Menteri</option>
+                                        <option>Peraturan Daerah</option>
+                                        <option>Putusan Pengadilan</option>
+                                    </select>
+                                    <small id="error-reg-jenis" class="error"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-judul">Nama / Nomor Regulasi:</label>
+                                    <input type="text" id="reg-judul" placeholder="Contoh: UU No. 5 Tahun 1960">
+                                    <small id="error-reg-judul" class="error"></small>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-ringkasan">Ringkasan (opsional):</label>
+                                <textarea id="reg-ringkasan" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Simpan Regulasi</button>
+                        </form>
+                    </section>
+
+                    <div id="daftar-regulasi" class="grid-regulasi"></div>
+
+                    <button type="button" id="ubin-tambah" class="ubin-tambah" aria-expanded="false" aria-controls="panel-regulasi">
+                        <svg class="ic besar" aria-hidden="true"><use href="#i-plus"/></svg>
+                        <span>Tambah Regulasi</span>
+                    </button>
+                </section>
+
+                <!-- [9] HALAMAN PENGATURAN -->
+                <section class="page" id="page-pengaturan" aria-labelledby="h-pengaturan" hidden>
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-pengaturan">Pengaturan</h1>
+                            <p>Kelola preferensi dan lihat informasi sesi Anda.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <section class="card" aria-labelledby="h-sesi">
+                            <h2 id="h-sesi">Informasi Sesi</h2>
+                            <dl class="profil">
+                                <dt>Peran aktif</dt><dd id="info-peran">-</dd>
+                                <dt>Jenis sesi</dt><dd id="info-mode">-</dd>
+                            </dl>
+                        </section>
+
+                        <section class="card" aria-labelledby="h-keamanan">
+                            <h2 id="h-keamanan">Status Keamanan Akun</h2>
+                            <ul class="list-polos">
+                                <li>Metode Login: Terverifikasi (PIN Unik Aktif)</li>
+                                <li>Hak Edit: <strong class="restricted">Terkunci (Hanya Notaris atas Izin)</strong></li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <section class="card" aria-labelledby="h-api">
+                        <h2 id="h-api">Integrasi REST API (Data Pengguna / Ahli Waris Eksternal)</h2>
+                        <p class="stat-desc">Mengambil data secara asynchronous menggunakan Fetch, JSON, dan async/await.</p>
+                        <div class="aksi-baris">
+                            <button id="btn-load-api" type="button" class="btn-primary">Muat Data API</button>
+                            <button id="btn-retry" type="button" class="btn-ghost" style="display: none;">Coba Lagi (Retry)</button>
+                        </div>
+                        <p id="api-message"></p>
+                        <ul id="api-output" class="list-polos"></ul>
+                    </section>
                 </section>
 
             </main>
 
             <!-- FOOTER -->
             <footer>
-                <p>&copy; 2026 Portal Warisan & Aset Pusaka Keluarga. Dilindungi Undang-Undang Pengelolaan Aset.</p>
-                <a href="https://github.com" target="_blank" aria-label="Tautan menuju repositori GitHub portal warisan">
+                <p>&copy; 2026 PASTIKAN - Portal Warisan &amp; Aset Pusaka Keluarga. Dilindungi Undang-Undang Pengelolaan Aset.</p>
+                <a href="https://github.com" target="_blank" rel="noopener" aria-label="Tautan menuju repositori GitHub portal warisan">
                     <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22'></path></svg>" alt=""> Repositori GitHub Proyek
                 </a>
             </footer>
 
         </div>
-    </div> 
+    </div>
 
-    <!-- Kustom Modal Sanggahan -->
+    <!-- [10] POP UP PILIHAN PERAN -->
+    <dialog id="dialog-peran" class="popup" aria-labelledby="judul-peran">
+        <p class="merek-mini">PASTIKAN</p>
+        <h2 id="judul-peran">Pilih Peran Anda</h2>
+        <p class="popup-teks">Silakan pilih peran untuk masuk ke portal.</p>
+        <div class="pilihan-peran">
+            <button type="button" class="kartu-peran" data-peran="anggota">
+                <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
+                <span><strong>Anggota Keluarga</strong><small>Melihat data aset dan mengajukan laporan.</small></span>
+            </button>
+            <button type="button" class="kartu-peran" data-peran="kepala">
+                <svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>
+                <span><strong>Kepala Keluarga</strong><small>Memberi izin atas laporan anggota keluarga.</small></span>
+            </button>
+            <button type="button" class="kartu-peran" data-peran="admin">
+                <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+                <span><strong>Admin (Notaris)</strong><small>Menyetujui laporan berizin dan melihat riwayat akses.</small></span>
+            </button>
+        </div>
+        <p class="catatan">Mode demo: pilihan ini hanya mengatur tampilan. Hak hapus aset tetap ditentukan server.</p>
+        <button type="button" class="btn-ghost" data-tutup>Batal</button>
+    </dialog>
+
+    <!-- [11] POP UP PESAN UMUM -->
+    <dialog id="dialog-pesan" class="popup" aria-labelledby="pesan-judul">
+        <h2 id="pesan-judul"></h2>
+        <p id="pesan-isi" class="popup-teks"></p>
+        <button type="button" class="btn-primary" data-tutup>Tutup</button>
+    </dialog>
+
+    <!-- [12] POP UP KONFIRMASI -->
+    <dialog id="dialog-konfirmasi" class="popup" aria-labelledby="konfirmasi-judul">
+        <h2 id="konfirmasi-judul"></h2>
+        <p id="konfirmasi-isi" class="popup-teks"></p>
+        <div class="aksi-baris">
+            <button type="button" class="btn-ghost" data-tutup>Batal</button>
+            <button type="button" class="btn-danger" id="konfirmasi-ya">Ya, Lanjutkan</button>
+        </div>
+    </dialog>
+
+    <!-- [13] POP UP RIWAYAT AKSES -->
+    <dialog id="dialog-riwayat" class="popup lebar" aria-labelledby="judul-riwayat">
+        <h2 id="judul-riwayat">Riwayat Akses Pengunjung</h2>
+        <p class="popup-teks">Khusus Admin (Notaris). Mencatat waktu, peran, dan jenis perangkat yang membuka portal ini.</p>
+        <div class="table-wrap">
+            <table>
+                <caption class="sr-only">Riwayat akses pengunjung</caption>
+                <thead><tr><th scope="col">Waktu</th><th scope="col">Peran</th><th scope="col">Aktivitas</th><th scope="col">Perangkat</th></tr></thead>
+                <tbody id="tabel-riwayat-akses"></tbody>
+            </table>
+        </div>
+        <button type="button" class="btn-primary" data-tutup>Tutup</button>
+    </dialog>
+
+    <!-- [14] WADAH NOTIFIKASI KECIL (toast) -->
+    <div id="wadah-toast" class="wadah-toast" role="status" aria-live="polite"></div>
+
+    <!-- Modal bawaan kodemu -->
     <div id="custom-modal" class="modal-overlay" style="display: none;">
         <div class="modal-content-box">
             <button id="modal-close-btn" class="modal-close">&times;</button>
@@ -208,7 +580,8 @@
         </div>
     </div>
 
-    <!-- PENGHUBUNG JAVASCRIPT MODULE -->
+    <!-- [15] PENGHUBUNG JAVASCRIPT -->
     <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/tampilan.js"></script>
 </body>
 </html>

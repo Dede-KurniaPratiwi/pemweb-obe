@@ -9,16 +9,15 @@ const inventaris = [
   { id: 6, nama: 'Barang Peninggalan Keluarga', kategori: 'Pusaka', jumlah: 8, kondisi: 'Perlu Cek', lokasi: 'Ruang Khusus Pusaka' }
 ];
 
-// Simulasi hak akses pengguna (Ubah ke "Notaris" untuk menguji hak akses hapus admin)
 const penggunaAktif = {
-  nama: "Dede Kurnia P",
-  peran: "Notaris"
+  nama: "",
+  peran: ""
 };
 
 function getAsetAman(user, targetLokasi) {
   const hasilFilter = inventaris.filter(item => item.lokasi === targetLokasi);
   return hasilFilter.map(item => {
-    if (user.peran !== "Kepala Keluarga") {
+    if (user.peran.toLowerCase() !== "admin") {
       return {
         ...item,
         lokasi: "[DISEMBUNYIKAN - HAK AKSES TERBATAS]"
@@ -190,8 +189,23 @@ document.addEventListener('DOMContentLoaded', () => {
           </p>
         `;
 
-        // --- PEMBATASAN HAK AKSES: Tombol Hapus Hanya Muncul untuk Peran Notaris (Admin) ---
-        if (penggunaAktif.peran === 'Notaris') {
+        // Tombol edit untuk pengguna yang sudah login; API tetap memvalidasi sesi.
+        if (penggunaAktif.peran) {
+            const btnEdit = document.createElement('button');
+            btnEdit.textContent = 'Edit Aset';
+            btnEdit.className = 'btn-edit';
+            btnEdit.style.backgroundColor = '#2563eb';
+            btnEdit.style.color = '#fff';
+            btnEdit.style.border = 'none';
+            btnEdit.style.padding = '6px 12px';
+            btnEdit.style.borderRadius = '4px';
+            btnEdit.style.cursor = 'pointer';
+            btnEdit.addEventListener('click', () => mulaiEdit(item));
+            detailContainer.append(document.createElement('br'), btnEdit);
+        }
+
+        // Tombol hapus hanya ditampilkan untuk admin; API tetap memvalidasi akses.
+        if (penggunaAktif.peran === 'admin') {
             const btnHapus = document.createElement('button');
             btnHapus.textContent = 'Hapus Aset';
             btnHapus.className = 'btn-hapus';
@@ -206,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnHapus.addEventListener('click', () => {
                 showCustomConfirm(`Yakin ingin menghapus aset "${item.nama}" dari database?`, async () => {
                     try {
-                        const response = await fetch(`./api/alats.php?id=${item.id}`, {
+                        const response = await fetch(`./api/alat.php?id=${item.id}`, {
                             method: 'DELETE'
                         });
                         const result = await response.json();
@@ -223,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
 
-            detailContainer.append(document.createElement('br'), btnHapus);
+            detailContainer.append(btnHapus);
         }
 
         article.append(title, info, btnDetail, detailContainer);
@@ -234,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- TAMBAHAN KONEKSI DATABASE PHP (Menarik data dari database) ---
     async function muatAsetDariDatabase() {
         try {
-            const response = await fetch('./api/alats.php');
+            const response = await fetch('./api/alat.php');
             const result = await response.json();
             if (result.status === 'success' && result.data.length > 0) {
                 renderItems(result.data);
@@ -247,7 +261,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    muatAsetDariDatabase();
+    async function muatProfilPengguna() {
+        const roleBadge = document.querySelector('.role-badge');
+
+        try {
+            const response = await fetch('./api/me.php');
+            const result = await response.json();
+
+            if (response.status === 401) {
+                if (roleBadge) roleBadge.textContent = 'Peran: Belum login';
+                return;
+            }
+
+            if (!response.ok || result.status !== 'success' || !result.data) {
+                throw new Error(result.error || 'Gagal memuat profil pengguna.');
+            }
+
+            const role = String(result.data.role ?? '').trim();
+            if (!role) {
+                throw new Error('Role pengguna kosong di database.');
+            }
+
+            penggunaAktif.nama = result.data.nama;
+            penggunaAktif.peran = role.toLowerCase();
+            if (roleBadge) roleBadge.textContent = `Peran: ${role}`;
+        } catch (error) {
+            console.error('Gagal memuat profil pengguna:', error);
+            if (roleBadge) roleBadge.textContent = 'Peran: Gagal dimuat';
+        }
+    }
+
+    muatProfilPengguna().then(muatAsetDariDatabase);
 
     // 3. Interaksi Filter berdasarkan Tombol
     const tombolFilter = document.querySelectorAll('[data-filter]');
@@ -255,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
       button.addEventListener('click', async () => {
         const filter = button.dataset.filter;
         try {
-            const endpoint = filter === 'Semua' ? './api/alats.php' : `./api/alats.php?kategori=${encodeURIComponent(filter)}`;
+            const endpoint = filter === 'Semua' ? './api/alat.php' : `./api/alat.php?kategori=${encodeURIComponent(filter)}`;
             const response = await fetch(endpoint);
             const result = await response.json();
             if (result.status === 'success') {
@@ -276,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
       inputPencarian.addEventListener('input', async (e) => {
         const keyword = e.target.value.toLowerCase();
         try {
-            const response = await fetch('./api/alats.php');
+            const response = await fetch('./api/alat.php');
             const result = await response.json();
             const sourceData = (result.status === 'success') ? result.data : inventaris;
             const hasilCari = sourceData.filter(item => 
@@ -316,6 +360,70 @@ document.addEventListener('DOMContentLoaded', () => {
     const formAlat = document.querySelector('#form-alat');
     const formStatus = document.querySelector('#form-status');
 
+    // --- MODE EDIT: form yang sama dipakai untuk tambah (POST) dan ubah (PUT) ---
+    let editState = null; // { id, kategori } saat mengedit; null saat menambah
+    const btnSimpan = formAlat ? formAlat.querySelector('button[type="submit"]') : null;
+    let btnBatalEdit = null;
+
+    function keluarModeEdit() {
+        editState = null;
+        if (btnSimpan) btnSimpan.textContent = 'Simpan Data Aset';
+        if (btnBatalEdit) { btnBatalEdit.remove(); btnBatalEdit = null; }
+        // buang opsi kategori sementara yang ditambahkan saat edit
+        if (formAlat) formAlat.querySelectorAll('#kategori option[data-sementara]').forEach(o => o.remove());
+    }
+
+    function mulaiEdit(item) {
+        if (!formAlat) return;
+        keluarModeEdit();
+        editState = { id: item.id, kategori: item.kategori };
+
+        // buka panel form (panel ini disembunyikan oleh tampilan.js)
+        const panel = document.querySelector('#panel-tambah');
+        if (panel) panel.hidden = false;
+        document.querySelector('#btn-tambah')?.setAttribute('aria-expanded', 'true');
+
+        // isi form dengan data aset yang dipilih
+        formAlat.elements['nama'].value = item.nama;
+        const selKategori = formAlat.elements['kategori'];
+        if (![...selKategori.options].some(o => o.value === item.kategori)) {
+            const opt = document.createElement('option'); // kategori lama yang tidak ada di dropdown
+            opt.value = item.kategori;
+            opt.textContent = item.kategori;
+            opt.dataset.sementara = '1';
+            selKategori.append(opt);
+        }
+        selKategori.value = item.kategori;
+        formAlat.elements['jumlah'].value = item.jumlah;
+        formAlat.elements['kondisi'].value = item.kondisi ?? '';
+        formAlat.elements['tanggal'].value = '';
+
+        document.querySelectorAll('.error').forEach(el => el.textContent = '');
+        formAlat.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
+
+        if (btnSimpan) {
+            btnSimpan.textContent = 'Simpan Perubahan';
+            btnBatalEdit = document.createElement('button');
+            btnBatalEdit.type = 'button';
+            btnBatalEdit.className = 'btn-ghost';
+            btnBatalEdit.textContent = 'Batal Edit';
+            btnBatalEdit.style.marginLeft = '8px';
+            btnBatalEdit.addEventListener('click', () => {
+                keluarModeEdit();
+                formAlat.reset();
+                if (formStatus) formStatus.textContent = '';
+            });
+            btnSimpan.after(btnBatalEdit);
+        }
+
+        if (formStatus) {
+            formStatus.textContent = `Mengedit aset ID ${item.id}. Ubah data lalu klik Simpan Perubahan.`;
+            formStatus.style.color = '#2563eb';
+        }
+        formAlat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        formAlat.elements['nama'].focus();
+    }
+
     function validateForm(data) {
         const errors = {};
         
@@ -327,10 +435,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const kategori = String(data.get('kategori') ?? '');
-        const kategoriValid = ['Legal', 'Dokumen', 'Berharga', 'Properti', 'Saham', 'Pusaka', 'Tanah & Properti', 'Barang Pusaka'];
+        const kategoriValid = ['Legal', 'Dokumen', 'Berharga', 'Properti', 'Saham', 'Pusaka', 'Tanah & Properti', 'Barang Pusaka', 'Saham & Surat Berharga'];
         if (!kategori) {
             errors.kategori = 'Kategori wajib dipilih.';
-        } else if (!kategoriValid.includes(kategori)) {
+        } else if (!kategoriValid.includes(kategori) && !(editState && kategori === editState.kategori)) {
             errors.kategori = 'Format/Pilihan kategori tidak valid.';
         }
 
@@ -345,7 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const kondisi = String(data.get('kondisi') ?? '');
         const kondisiValid = ['Baik', 'Perlu Cek', 'Rusak'];
         if (!kondisi) {
-            errors.kondisi = 'Kondisi wajib dipilih.';
+            if (!editState) errors.kondisi = 'Kondisi wajib dipilih.'; // kondisi belum disimpan di database
         } else if (!kondisiValid.includes(kondisi)) {
             errors.kondisi = 'Kondisi yang dipilih tidak valid.';
         }
@@ -393,11 +501,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // --- TAMBAHAN PENGIRIMAN DATA KE DATABASE (POST ke alats.php) ---
+            // --- PENGIRIMAN DATA KE DATABASE (POST untuk tambah, PUT untuk edit) ---
             const dataObj = Object.fromEntries(data.entries());
+            const sedangEdit = editState !== null;
+            const url = sedangEdit ? `./api/alat.php?id=${editState.id}` : './api/alat.php';
             try {
-                const response = await fetch('./api/alats.php', {
-                    method: 'POST',
+                const response = await fetch(url, {
+                    method: sedangEdit ? 'PUT' : 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(dataObj)
                 });
@@ -406,15 +516,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!response.ok) throw new Error(result.error || 'Gagal menyimpan.');
 
                 if (formStatus) {
-                    formStatus.textContent = 'Data berhasil disimpan ke database!';
+                    formStatus.textContent = sedangEdit
+                        ? 'Perubahan berhasil disimpan ke database!'
+                        : 'Data berhasil disimpan ke database!';
                     formStatus.style.color = '#16a34a';
                 }
+                if (sedangEdit) keluarModeEdit();
                 formAlat.reset();
                 muatAsetDariDatabase(); // Refresh daftar aset dari database
             } catch (err) {
                 if (formStatus) {
-                    formStatus.textContent = 'Data valid dan siap dikirim (simulasi berhasil).';
-                    formStatus.style.color = '#16a34a';
+                    formStatus.textContent = `Gagal menyimpan: ${err.message}`;
+                    formStatus.style.color = '#dc2626';
                 }
             }
         });
@@ -468,5 +581,58 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (btnRetry) {
         btnRetry.addEventListener('click', loadUsers);
+    }
+
+    // --- INISIALISASI GRAFIK KURVA TREN VALUASI ASET (CHART.JS) ---
+    const ctx = document.getElementById('valuasiChart');
+    if (ctx && typeof Chart !== 'undefined') {
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025 (Sekarang)', '2026 (Proyeksi)', '2027 (Proyeksi)'],
+                datasets: [{
+                    label: 'Total Valuasi (Miliar Rupiah)',
+                    data: [9.5, 10.2, 11.0, 11.8, 12.5, 13.4, 14.2],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+    }
+
+    // --- TAMBAHAN INTERAKSI UI BARU (Menu Dropdown Beranda & Tombol About) ---
+    const menuBerandaWrapper = document.querySelector('.menu-beranda-wrapper');
+    if (menuBerandaWrapper) {
+        menuBerandaWrapper.addEventListener('mouseenter', () => {
+            menuBerandaWrapper.classList.add('aktif-dropdown');
+        });
+        menuBerandaWrapper.addEventListener('mouseleave', () => {
+            menuBerandaWrapper.classList.remove('aktif-dropdown');
+        });
+    }
+
+    const btnAbout = document.querySelector('#btn-about');
+    if (btnAbout) {
+        btnAbout.addEventListener('click', () => {
+            alert("PASTIKAN (Pusaka & Aset Keluarga Terintegrasi & Transparan)\nSistem manajemen warisan dan aset pusaka keluarga berbasis web untuk memastikan transparansi dan keamanan data lintas generasi.");
+        });
     }
 });
