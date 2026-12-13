@@ -22,7 +22,7 @@ try {
                 exit;
             }
 
-            $stmt = db()->prepare("SELECT id, nama, kategori, jumlah FROM aset WHERE id = ?");
+            $stmt = db()->prepare("SELECT id, nama, kategori, jumlah, kondisi, lokasi FROM aset WHERE id = ?");
             $stmt->execute([$id]);
             $alat = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -77,7 +77,7 @@ try {
         $stmtTotal->execute($params);
         $total = (int)$stmtTotal->fetchColumn();
 
-        $sql = "SELECT id, nama, kategori, jumlah FROM aset" . $where . " ORDER BY id ASC";
+        $sql = "SELECT id, nama, kategori, jumlah, kondisi, lokasi FROM aset" . $where . " ORDER BY id ASC";
         if ($paginated) {
             // $limit dan $offset sudah divalidasi sebagai integer, jadi aman dipakai langsung
             $offset = ($page - 1) * $limit;
@@ -109,8 +109,14 @@ try {
 
     // --- METHOD POST: Menambahkan Aset Baru ---
     if ($method === 'POST') {
+        requireRole(['admin', 'Notaris']);
+
         $rawInput = file_get_contents('php://input');
         $input = json_decode($rawInput, true);
+        if (!is_array($input)) {
+            $input = $_POST;
+        }
+        requireCsrfToken($input);
 
         $nama = trim((string)($input['nama'] ?? ''));
         $kategori = trim((string)($input['kategori'] ?? ''));
@@ -142,6 +148,8 @@ try {
 
     // --- METHOD PUT / PATCH: Memperbarui Aset Berdasarkan ID ---
     if ($method === 'PUT' || $method === 'PATCH') {
+        requireRole(['admin', 'Notaris']);
+
         $id = $_GET['id'] ?? null;
         
         if (!$id || !filter_var($id, FILTER_VALIDATE_INT)) {
@@ -152,6 +160,7 @@ try {
 
         $rawInput = file_get_contents('php://input');
         $input = json_decode($rawInput, true);
+        requireCsrfToken(is_array($input) ? $input : null);
 
         $nama = trim((string)($input['nama'] ?? ''));
         $kategori = trim((string)($input['kategori'] ?? ''));
@@ -193,8 +202,11 @@ try {
 
     // --- METHOD DELETE: Menghapus Aset dari Database ---
     if ($method === 'DELETE') {
-        // Hanya role 'admin' yang boleh menghapus
-        requireRole(['admin']); 
+        // Hanya role 'admin' / 'Notaris' yang boleh menghapus
+        requireRole(['admin', 'Notaris']);
+        $rawInput = file_get_contents('php://input');
+        $input = json_decode($rawInput, true);
+        requireCsrfToken(is_array($input) ? $input : null); 
 
         $id = $_GET['id'] ?? null;
         

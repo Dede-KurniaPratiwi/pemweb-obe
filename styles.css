@@ -232,7 +232,7 @@ select:focus-visible, textarea:focus-visible {
 }
 .search-global { position: relative; flex: 1; max-width: 480px; min-width: 0; }
 .search-global .ic { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
-.search-global input {
+.search-global input[type="search"] {
   width: 100%; padding: 0.65rem 1rem 0.65rem 2.6rem;
   border: 1px solid var(--border); border-radius: 999px;
   background-color: var(--bg-main); color: var(--text-main);

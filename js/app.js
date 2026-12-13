@@ -11,7 +11,8 @@ const inventaris = [
 
 const penggunaAktif = {
   nama: "",
-  peran: ""
+  peran: "",
+  csrf: ""
 };
 
 function getAsetAman(user, targetLokasi) {
@@ -179,18 +180,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const detailContainer = document.createElement('div');
         detailContainer.className = 'detail-container';
         detailContainer.style.display = 'none';
-        detailContainer.innerHTML = `
-          <hr style="border:0; border-top:1px dashed var(--border); margin: 8px 0;">
-          <p style="margin: 0; font-size: 0.78rem; color: var(--text-main);">
-            <strong>Info Lengkap:</strong><br>
-            Lokasi Detail: ${item.lokasi}<br>
-            Kondisi Fisik: ${item.kondisi}<br>
-            Jumlah Unit: ${item.jumlah}
-          </p>
-        `;
+        const garis = document.createElement('hr');
+        garis.style.cssText = 'border:0; border-top:1px dashed var(--border); margin: 8px 0;';
 
-        // Tombol edit untuk pengguna yang sudah login; API tetap memvalidasi sesi.
-        if (penggunaAktif.peran) {
+        const judulDetail = document.createElement('strong');
+        judulDetail.textContent = 'Info Lengkap:';
+
+        const detailTeks = document.createElement('p');
+        detailTeks.style.cssText = 'margin: 0; font-size: 0.78rem; color: var(--text-main);';
+        detailTeks.append(
+          judulDetail, document.createElement('br'),
+          `Lokasi Detail: ${item.lokasi ?? '-'}`, document.createElement('br'),
+          `Kondisi Fisik: ${item.kondisi ?? '-'}`, document.createElement('br'),
+          `Jumlah Unit: ${item.jumlah}`
+        );
+        detailContainer.append(garis, detailTeks);
+
+        const bolehUbah = ['admin', 'notaris'].includes(penggunaAktif.peran);
+
+        // Tombol edit hanya untuk admin/notaris; API tetap memvalidasi sesi & role.
+        if (bolehUbah) {
             const btnEdit = document.createElement('button');
             btnEdit.textContent = 'Edit Aset';
             btnEdit.className = 'btn-edit';
@@ -204,8 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
             detailContainer.append(document.createElement('br'), btnEdit);
         }
 
-        // Tombol hapus hanya ditampilkan untuk admin; API tetap memvalidasi akses.
-        if (penggunaAktif.peran === 'admin') {
+        // Tombol hapus hanya ditampilkan untuk admin/notaris; API tetap memvalidasi akses.
+        if (bolehUbah) {
             const btnHapus = document.createElement('button');
             btnHapus.textContent = 'Hapus Aset';
             btnHapus.className = 'btn-hapus';
@@ -221,7 +230,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 showCustomConfirm(`Yakin ingin menghapus aset "${item.nama}" dari database?`, async () => {
                     try {
                         const response = await fetch(`./api/alat.php?id=${item.id}`, {
-                            method: 'DELETE'
+                            method: 'DELETE',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-Token': penggunaAktif.csrf
+                            },
+                            body: JSON.stringify({ csrf: penggunaAktif.csrf })
                         });
                         const result = await response.json();
                         if (response.ok && result.status === 'success') {
@@ -268,9 +282,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch('./api/me.php');
             const result = await response.json();
 
-            if (response.status === 401) {
+            if (response.status === 401 || result.status === 'guest') {
                 if (roleBadge) roleBadge.textContent = 'Peran: Belum login';
-                return;
+                return false;
             }
 
             if (!response.ok || result.status !== 'success' || !result.data) {
@@ -284,14 +298,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
             penggunaAktif.nama = result.data.nama;
             penggunaAktif.peran = role.toLowerCase();
+            penggunaAktif.csrf = String(result.csrf ?? '');
+            const csrfInput = document.querySelector('#csrf-token');
+            if (csrfInput) {
+                csrfInput.defaultValue = penggunaAktif.csrf;
+                csrfInput.value = penggunaAktif.csrf;
+            }
             if (roleBadge) roleBadge.textContent = `Peran: ${role}`;
+            return true;
         } catch (error) {
             console.error('Gagal memuat profil pengguna:', error);
             if (roleBadge) roleBadge.textContent = 'Peran: Gagal dimuat';
+            return false;
         }
     }
 
-    muatProfilPengguna().then(muatAsetDariDatabase);
+    muatProfilPengguna().then((sudahLogin) => {
+        if (sudahLogin) {
+            muatAsetDariDatabase();
+        } else {
+            renderItems(inventaris);
+        }
+    });
+
+    muatProfilPengguna().then((sudahLogin) => {
+        if (sudahLogin) {
+            muatAsetDariDatabase();
+        } else {
+            renderItems(inventaris);
+        }
+    });
+
+    muatProfilPengguna().then((sudahLogin) => {
+    if (sudahLogin) {
+        muatAsetDariDatabase();
+    } else {
+        renderItems(inventaris);
+    }
+});
 
     // 3. Interaksi Filter berdasarkan Tombol
     const tombolFilter = document.querySelectorAll('[data-filter]');
@@ -503,12 +547,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // --- PENGIRIMAN DATA KE DATABASE (POST untuk tambah, PUT untuk edit) ---
             const dataObj = Object.fromEntries(data.entries());
+            dataObj.csrf = dataObj.csrf || penggunaAktif.csrf;
             const sedangEdit = editState !== null;
             const url = sedangEdit ? `./api/alat.php?id=${editState.id}` : './api/alat.php';
             try {
                 const response = await fetch(url, {
                     method: sedangEdit ? 'PUT' : 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': dataObj.csrf
+                    },
                     body: JSON.stringify(dataObj)
                 });
                 const result = await response.json();

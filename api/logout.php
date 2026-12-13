@@ -4,7 +4,13 @@ require_once 'auth.php'; // auth.php sudah menjalankan session_start()
 
 // Logout via POST (membersihkan sesi server dan kuki)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    
+    $rawInput = file_get_contents('php://input');
+    $input = json_decode($rawInput, true);
+
+    if (!empty($_SESSION['csrf'])) {
+        requireCsrfToken(is_array($input) ? $input : null);
+    }
+
     $_SESSION = [];
 
     if (ini_get('session.use_cookies')) {

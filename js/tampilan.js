@@ -269,6 +269,12 @@ tombolFilter.forEach(tombol => {
 let dataAset = [];
 
 async function muatDataAset() {
+  if (!sesi?.csrf) {
+    dataAset = [...DATA_CADANGAN];
+    renderRingkasanAset();
+    return;
+  }
+
   try {
     const respons = await fetch(URL_ASET);
     const hasil = await respons.json();
@@ -439,7 +445,7 @@ window.addEventListener('load', warnaGrafik);
 /* ===== BAGIAN 9: PERAN & SESI ===== */
 // sesi.peran: 'anggota' | 'kepala' | 'admin' | null (belum login)
 // sesi.sumber: 'server' (dari me.php) atau 'demo' (dipilih lewat pop up)
-const sesi = { peran: null, sumber: null, siap: false };
+const sesi = { peran: null, sumber: null, siap: false, csrf: '' };
 const lencanaPeran = $('.role-badge');
 const tombolMasuk = $('#btn-masuk');
 const tombolHistoris = $('#btn-historis');
@@ -456,6 +462,8 @@ async function ambilPeranServer() {
     const respons = await fetch(URL_ME);
     if (!respons.ok) return null;
     const hasil = await respons.json();
+    if (hasil?.status !== 'success' || !hasil?.data) return null;
+    sesi.csrf = String(hasil?.csrf ?? '');
     return normalisasiPeran(hasil?.data?.role);
   } catch (e) {
     return null;
@@ -622,7 +630,14 @@ async function keluar() {
   if (sesi.peran) catatRiwayat('Keluar dari portal');
 
   try {
-    const respons = await fetch(URL_LOGOUT, { method: 'POST' });
+    const respons = await fetch(URL_LOGOUT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': sesi.csrf
+      },
+      body: JSON.stringify({ csrf: sesi.csrf })
+    });
     if (!respons.ok) console.warn('logout.php membalas status', respons.status);
   } catch (e) {
     console.warn('logout.php tidak dapat dihubungi:', e);
