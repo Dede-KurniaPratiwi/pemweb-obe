@@ -170,7 +170,12 @@ document.addEventListener('DOMContentLoaded', () => {
         title.textContent = item.nama;
 
         const info = document.createElement('p');
-        info.textContent = `${item.kategori} | ${item.jumlah} unit - Kondisi: ${item.kondisi} (Lokasi: ${item.lokasi})`;
+        const nilaiRp = Number(item.nilai_estimasi || 0);
+        const teksNilai = nilaiRp > 0 ? `Rp ${nilaiRp.toLocaleString('id-ID')}` : 'Belum dinilai';
+        const teksUsd = (nilaiRp > 0 && window.__kursUsdLive > 0)
+          ? ` (≈ $ ${Math.round(nilaiRp / window.__kursUsdLive).toLocaleString('en-US')} USD)`
+          : '';
+        info.textContent = `${item.kategori} | ${item.jumlah} unit - Nilai: ${teksNilai}${teksUsd}`;
 
         const btnDetail = document.createElement('button');
         btnDetail.textContent = 'Detail';
@@ -188,11 +193,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const detailTeks = document.createElement('p');
         detailTeks.style.cssText = 'margin: 0; font-size: 0.78rem; color: var(--text-main);';
+
         detailTeks.append(
           judulDetail, document.createElement('br'),
           `Lokasi Detail: ${item.lokasi ?? '-'}`, document.createElement('br'),
           `Kondisi Fisik: ${item.kondisi ?? '-'}`, document.createElement('br'),
-          `Jumlah Unit: ${item.jumlah}`
+          `Jumlah Unit: ${item.jumlah}`, document.createElement('br'),
+          `Estimasi Nilai Pasar: ${teksNilai}${teksUsd}`
         );
         detailContainer.append(garis, detailTeks);
 
@@ -241,6 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (response.ok && result.status === 'success') {
                             alert('Aset berhasil dihapus!');
                             muatAsetDariDatabase(); // Refresh data setelah dihapus
+                            if (typeof window.muatDataWarisan === 'function') window.muatDataWarisan();
                         } else {
                             alert('Gagal menghapus: ' + (result.error || 'Terjadi kesalahan'));
                         }
@@ -316,6 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
     muatProfilPengguna().then((sudahLogin) => {
         if (sudahLogin) {
             muatAsetDariDatabase();
+            if (typeof window.muatDataWarisan === 'function') window.muatDataWarisan();
         } else {
             renderItems(inventaris);
         }
@@ -324,6 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
     muatProfilPengguna().then((sudahLogin) => {
         if (sudahLogin) {
             muatAsetDariDatabase();
+            if (typeof window.muatDataWarisan === 'function') window.muatDataWarisan();
         } else {
             renderItems(inventaris);
         }
@@ -332,6 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
     muatProfilPengguna().then((sudahLogin) => {
     if (sudahLogin) {
         muatAsetDariDatabase();
+        if (typeof window.muatDataWarisan === 'function') window.muatDataWarisan();
     } else {
         renderItems(inventaris);
     }
@@ -343,11 +354,13 @@ document.addEventListener('DOMContentLoaded', () => {
       button.addEventListener('click', async () => {
         const filter = button.dataset.filter;
         try {
-            const endpoint = filter === 'Semua' ? './api/alat.php' : `./api/alat.php?kategori=${encodeURIComponent(filter)}`;
-            const response = await fetch(endpoint);
+            const response = await fetch('./api/alat.php');
             const result = await response.json();
             if (result.status === 'success') {
-                renderItems(result.data);
+                const hasil = filter === 'Semua'
+                  ? result.data
+                  : result.data.filter(item => item.kondisi === filter || item.kategori === filter);
+                renderItems(hasil);
             }
         } catch (e) {
             const hasil = filter === 'Semua'
@@ -441,6 +454,9 @@ document.addEventListener('DOMContentLoaded', () => {
         formAlat.elements['jumlah'].value = item.jumlah;
         formAlat.elements['kondisi'].value = item.kondisi ?? '';
         formAlat.elements['tanggal'].value = '';
+        if (formAlat.elements['nilai_estimasi']) {
+        formAlat.elements['nilai_estimasi'].value = item.nilai_estimasi ?? 0;
+    }
 
         document.querySelectorAll('.error').forEach(el => el.textContent = '');
         formAlat.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
@@ -572,6 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (sedangEdit) keluarModeEdit();
                 formAlat.reset();
                 muatAsetDariDatabase(); // Refresh daftar aset dari database
+                if (typeof window.muatDataWarisan === 'function') window.muatDataWarisan();
             } catch (err) {
                 if (formStatus) {
                     formStatus.textContent = `Gagal menyimpan: ${err.message}`;
@@ -674,13 +691,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         menuBerandaWrapper.addEventListener('mouseleave', () => {
             menuBerandaWrapper.classList.remove('aktif-dropdown');
-        });
-    }
-
-    const btnAbout = document.querySelector('#btn-about');
-    if (btnAbout) {
-        btnAbout.addEventListener('click', () => {
-            alert("PASTIKAN (Pusaka & Aset Keluarga Terintegrasi & Transparan)\nSistem manajemen warisan dan aset pusaka keluarga berbasis web untuk memastikan transparansi dan keamanan data lintas generasi.");
         });
     }
 });

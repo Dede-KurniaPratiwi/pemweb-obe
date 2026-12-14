@@ -22,7 +22,7 @@ try {
                 exit;
             }
 
-            $stmt = db()->prepare("SELECT id, nama, kategori, jumlah, kondisi, lokasi FROM aset WHERE id = ?");
+            $stmt = db()->prepare("SELECT id, nama, kategori, jumlah, kondisi, lokasi, nilai_estimasi FROM aset WHERE id = ?");
             $stmt->execute([$id]);
             $alat = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -77,7 +77,7 @@ try {
         $stmtTotal->execute($params);
         $total = (int)$stmtTotal->fetchColumn();
 
-        $sql = "SELECT id, nama, kategori, jumlah, kondisi, lokasi FROM aset" . $where . " ORDER BY id ASC";
+        $sql = "SELECT id, nama, kategori, jumlah, kondisi, lokasi, nilai_estimasi FROM aset" . $where . " ORDER BY id ASC";
         if ($paginated) {
             // $limit dan $offset sudah divalidasi sebagai integer, jadi aman dipakai langsung
             $offset = ($page - 1) * $limit;
@@ -121,6 +121,11 @@ try {
         $nama = trim((string)($input['nama'] ?? ''));
         $kategori = trim((string)($input['kategori'] ?? ''));
         $jumlah = filter_var($input['jumlah'] ?? null, FILTER_VALIDATE_INT);
+        $nilai = max(0, (int)($input['nilai_estimasi'] ?? 0));
+        $kondisi = trim((string)($input['kondisi'] ?? 'Baik'));
+        if (!in_array($kondisi, ['Baik', 'Perlu Cek', 'Rusak'], true)) {
+            $kondisi = 'Baik';
+        }
 
         if ($nama === '' || $kategori === '' || $jumlah === false || $jumlah < 0) {
             http_response_code(400);
@@ -129,9 +134,8 @@ try {
             exit;
         }
 
-        $stmt = db()->prepare("INSERT INTO aset (nama, kategori, jumlah) VALUES (:nama, :kategori, :jumlah)");
-        $stmt->execute(['nama' => $nama, 'kategori' => $kategori, 'jumlah' => $jumlah]);
-
+        $stmt = db()->prepare("INSERT INTO aset (nama, kategori, jumlah, kondisi, nilai_estimasi) VALUES (:nama, :kategori, :jumlah, :kondisi, :nilai_estimasi)");
+        $stmt->execute(['nama' => $nama, 'kategori' => $kategori, 'jumlah' => $jumlah, 'kondisi' => $kondisi, 'nilai_estimasi' => $nilai]);
         http_response_code(201);
         echo json_encode([
             "status" => "success",
@@ -140,7 +144,9 @@ try {
                 "id" => (int)db()->lastInsertId(),
                 "nama" => $nama,
                 "kategori" => $kategori,
-                "jumlah" => $jumlah
+                "jumlah" => $jumlah,
+                "kondisi" => $kondisi,
+                "nilai_estimasi" => $nilai
             ]
         ], JSON_UNESCAPED_UNICODE);
         exit;
@@ -165,6 +171,11 @@ try {
         $nama = trim((string)($input['nama'] ?? ''));
         $kategori = trim((string)($input['kategori'] ?? ''));
         $jumlah = filter_var($input['jumlah'] ?? null, FILTER_VALIDATE_INT);
+        $nilai = max(0, (int)($input['nilai_estimasi'] ?? 0));
+        $kondisi = trim((string)($input['kondisi'] ?? 'Baik'));
+        if (!in_array($kondisi, ['Baik', 'Perlu Cek', 'Rusak'], true)) {
+            $kondisi = 'Baik';
+        }
 
         if ($nama === '' || $kategori === '' || $jumlah === false || $jumlah < 0) {
             http_response_code(400);
@@ -172,11 +183,13 @@ try {
             exit;
         }
 
-        $stmt = db()->prepare("UPDATE aset SET nama = :nama, kategori = :kategori, jumlah = :jumlah WHERE id = :id");
+        $stmt = db()->prepare("UPDATE aset SET nama = :nama, kategori = :kategori, jumlah = :jumlah, kondisi = :kondisi, nilai_estimasi = :nilai_estimasi WHERE id = :id");
         $stmt->execute([
             'nama' => $nama,
             'kategori' => $kategori,
             'jumlah' => $jumlah,
+            'kondisi' => $kondisi,
+            'nilai_estimasi' => $nilai,
             'id' => $id
         ]);
 
@@ -189,7 +202,8 @@ try {
                     "id" => (int)$id,
                     "nama" => $nama,
                     "kategori" => $kategori,
-                    "jumlah" => $jumlah
+                    "jumlah" => $jumlah,
+                    "nilai_estimasi" => $nilai
                 ]
             ], JSON_UNESCAPED_UNICODE);
         } else {

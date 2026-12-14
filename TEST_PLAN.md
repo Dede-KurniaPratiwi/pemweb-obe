@@ -12,6 +12,8 @@
 | TC-10 | Validation | Kirim `jumlah` negatif (`-5`) atau `nama` kosong | 400, "Data aset tidak valid atau tidak lengkap." Tidak ada data tersimpan | POST nama kosong dan POST jumlah -5 sama-sama 400, "Data aset tidak valid atau tidak lengkap."; tidak ada baris baru di tabel aset | Lulus |
 | TC-11 | API Error | Ubah sementara kredensial database, lalu `GET /api/alat.php` | 500, pesan generik "Terjadi kesalahan pada server basis data." Tanpa path, nama user, atau stack trace | Dengan kredensial database sengaja salah: GET alat.php 500, "Terjadi kesalahan pada server basis data."; tidak ada path, nama user, atau stack trace pada respons. Setelah kredensial dipulihkan, GET 200 | Lulus |
 | TC-12 | Responsive Flow | Buka halaman Data Aset pada lebar 320 px (DevTools, mode perangkat) | Tidak ada horizontal scroll. Konten dan tombol tetap terbaca dan bisa ditekan | Pada lebar 320 px halaman Beranda, Data Aset, dan Laporan tidak memiliki scroll horizontal (scrollWidth sama dengan innerWidth). Tombol dan teks tetap terbaca. | Lulus |
+| TC-13 | Security (CSRF) | Login sebagai admin, lalu kirim `POST /api/alat.php` tanpa menyertakan token CSRF (atau memakai token palsu) | 403 Forbidden, `{"status":"error","error":"Permintaan tidak valid (CSRF token tidak cocok)."}`. Data tidak tersimpan | 403 Forbidden, pesan error CSRF muncul dan tidak ada baris baru di tabel `aset` | Lulus |
+| TC-14 | Role / RBAC | Login sebagai `Kepala Keluarga` atau `Ahli Waris`, lalu kirim `POST /api/alat.php` untuk menambah aset | 403 Forbidden, `"Akses ditolak"`. Non-admin tidak dapat menambah aset ke database | 403 Forbidden, `"Akses ditolak"`; data aset di database tetap tidak berubah | Lulus |
 
 
 Catatan:

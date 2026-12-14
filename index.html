@@ -31,102 +31,147 @@
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
         <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
         <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
-        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+        <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
     </svg>
 
     <!-- Skip Link untuk Aksesibilitas -->
     <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
-    <div class="dashboard-wrapper">
+    <!-- [2] TOP BAR MINIMALIS (Tanpa daftar menu, navigasi hanya lewat Orbital) -->
+    <header class="glass-navbar top-utility" role="banner">
+        <a href="#beranda" data-page="beranda" class="nav-brand">
+            <svg class="ic merek-lambang" aria-hidden="true"><use href="#i-lambang"/></svg>
+            <span class="nav-brand-text">
+                <span class="merek-nama">PASTIKAN</span>
+                <small id="hero-nama-pengguna" class="nav-user-sub">Pengunjung Portal</small>
+            </span>
+        </a>
 
-        <!-- [2] SIDEBAR: Ramping & Minimalis -->
-        <aside class="sidebar">
-
-            <!-- [2a] Logo PASTIKAN tetap di atas -->
-            <div class="merek">
-                <svg class="ic merek-lambang" aria-hidden="true"><use href="#i-lambang"/></svg>
-                <h2 class="merek-nama">PASTIKAN</h2>
+        <div class="nav-actions">
+            <div class="search-global">
+                <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                <label for="cari-global" class="sr-only">Cari aset</label>
+                <input type="search" id="cari-global" placeholder="Cari aset...">
             </div>
-
-            <!-- [2b] Tombol Beranda tepat di bawah logo, dengan menu lain yang tersembunyi (muncul saat di-hover/klik) -->
-            <nav class="sidebar-nav" aria-label="Menu utama">
-                <div class="menu-beranda-wrapper">
-                    <a href="#beranda" data-page="beranda" class="active" aria-current="page">
-                        <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Beranda</span>
-                    </a>
-                    <!-- Menu lain yang disembunyikan dan muncul interaktif -->
-                    <div class="menu-dropdown-tersembunyi">
-                        <a href="#data-aset" data-page="data-aset"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span>Data Aset</span></a>
-                        <a href="#riwayat" data-page="riwayat"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Riwayat Pengelolaan</span></a>
-                        <a href="#laporan" data-page="laporan"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>Laporan</span></a>
-                        <a href="#hukum" data-page="hukum"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><span>Hukum &amp; Regulasi</span></a>
-                        <a href="#pengaturan" data-page="pengaturan"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Pengaturan</span></a>
-                    </div>
-                </div>
-            </nav>
-
-            <!-- [2c] Bagian bawah: Gambar Rumah Pusaka Dikembalikan, Riwayat Akses, About, dan Keluar -->
-            <div class="sidebar-bawah">
-                <svg class="ilustrasi" viewBox="0 0 220 120" aria-hidden="true">
-                    <path d="M10 108H210"/>
-                    <path d="M72 50L110 28L148 50Z"/>
-                    <path d="M40 76L72 54H148L180 76Z"/>
-                    <rect x="56" y="76" width="108" height="28"/>
-                    <rect x="102" y="84" width="16" height="20"/>
-                    <rect x="66" y="84" width="14" height="12"/>
-                    <rect x="140" y="84" width="14" height="12"/>
-                    <path d="M96 104H124M92 108H128"/>
-                    <circle cx="24" cy="80" r="14"/><path d="M24 94V108"/>
-                    <circle cx="196" cy="84" r="12"/><path d="M196 96V108"/>
-                </svg>
-
-                <button type="button" id="btn-historis" class="btn-historis" hidden
-                        aria-label="Lihat riwayat akses pengunjung (khusus Admin Notaris)" title="Riwayat Akses (khusus Admin Notaris)">
-                    <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Riwayat Akses</span>
-                </button>
-
-                <!-- Tombol About tambahan di bawah riwayat akses -->
-                <button type="button" id="btn-about" class="btn-about-sidebar">
-                    <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span>
-                </button>
-
-                <button type="button" id="btn-keluar" class="logout">
-                    <svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg><span>Keluar</span>
-                </button>
+            <button id="theme-button" type="button" class="btn-icon-glass" aria-label="Ganti tema terang atau gelap" title="Tema Terang / Gelap">
+                <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="nav-profile">
+                <span class="role-badge">Peran: Memuat...</span>
+                <button id="btn-masuk" type="button" class="btn-gold">Masuk</button>
             </div>
-        </aside>
+        </div>
+    </header>
 
-        <!-- KONTEN UTAMA (Full-width / Memenuhi ruang kosong) -->
-        <div class="main-container">
+    <div class="app-shell">
+        <main id="main-content">
 
-            <!-- [3] TOPBAR: Sambutan, Pencarian, Ganti Tema, Peran Admin, Tombol Masuk -->
-            <header class="topbar">
-                <div class="topbar-welcome">
-                    <span class="welcome-title">Portal Warisan &amp; Aset Pusaka Keluarga</span>
-                </div>
-                <div class="search-global">
-                    <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-                    <label for="cari-global" class="sr-only">Cari aset</label>
-                    <input type="search" id="cari-global" placeholder="Cari nama aset atau kategori...">
-                </div>
-                <div class="user-profile">
-                    <button id="theme-button" type="button" class="btn-ghost">🌓</button>
-                    <span class="role-badge">Peran: Memuat...</span>
-                    <button id="btn-masuk" type="button" class="btn-primary kecil">Masuk</button>
-                    <div class="avatar-placeholder" role="img" aria-label="Foto Profil Pengguna"></div>
-                </div>
-            </header>
+               <!-- [4] HALAMAN BERANDA: 2 Area Besar (45% Hero Kiri + 55% Orbital Kanan) -->
+            <section class="page page-beranda-hero" id="page-beranda" aria-labelledby="h-beranda">
+                <div class="beranda-split">
+                    <!-- AREA KIRI (45%) -->
+                    <div class="hero-left">
+                        <div class="hero-user-meta">
+                            <span class="hero-status-pill" id="hero-status-akun">Verifikasi: Sesi Terenkripsi • Pengawasan Notaris</span>
+                        </div>
 
-            <main id="main-content">
+                        <h1 id="h-beranda" class="hero-display-title">
+                            Portal Warisan &amp; Aset Pusaka Keluarga
+                        </h1>
+                        <p class="hero-display-desc">
+                            Kelola, lindungi, dan wariskan aset keluarga dengan transparansi, keamanan, serta pengawasan yang terstruktur.
+                        </p>
 
-                <!-- [4] HALAMAN BERANDA -->
-                <section class="page" id="page-beranda" aria-labelledby="h-beranda">
-                    <div class="page-head">
-                        <div>
-                            <h1 id="h-beranda">Dashboard Transparansi Aset Keluarga</h1>
-                            <p>Selamat datang, dipantau di bawah pengawasan Notaris.</p>
+                        <div class="hero-security-note">
+                            <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+                            <span>Dilindungi autentikasi berbasis peran, validasi sesi server, dan pencatatan aktivitas resmi.</span>
+                        </div>
+
+                        <div class="hero-bottom-controls">
+                            <button type="button" id="btn-about" class="btn-glass-pill" aria-haspopup="dialog">
+                                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="16" x2="12" y2="12"/>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                </svg>
+                                <span>About Website</span>
+                            </button>
+                            <button type="button" id="btn-historis" class="btn-glass-pill" hidden>
+                                <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>
+                                <span>Riwayat Akses</span>
+                            </button>
+                            <button type="button" id="btn-keluar" class="btn-glass-pill danger">
+                                <svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg>
+                                <span>Logout</span>
+                            </button>
                         </div>
                     </div>
+
+                    <!-- AREA KANAN (55%): ORBITAL NAVIGATION — 5 MENU UTAMA -->
+                    <div class="hero-right">
+                        <div class="orbital-wrapper" id="orbital-host-beranda">
+                            <nav class="orbital-canvas" id="orbital-nav" aria-label="Orbital Navigation Utama">
+                                <div class="orbital-track" aria-hidden="true"></div>
+                                <div class="orbital-track-inner" aria-hidden="true"></div>
+
+                                <div class="orbital-core" id="orbital-core" role="button" tabindex="0" title="Kembali ke Menu Utama">
+                                <span class="orbital-core-title">MENU</span>
+                                </div>                      
+
+                                <!-- 1. BERANDA -->
+                                <!-- 1. BERANDA -->
+                                <button type="button" data-page="ringkasan-beranda" class="orbital-item penta-1 active">
+                                    <span class="orb-circle"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span>
+                                    <span class="orb-label">BERANDA</span>
+                                </button>
+
+                                <!-- 2. DATA ASET (Submenu: Riwayat Pengelolaan) -->
+                                <button type="button" data-page="data-aset" data-sub="riwayat" data-sub-label="Riwayat Pengelolaan" class="orbital-item penta-2">
+                                    <span class="orb-circle"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span>
+                                    <span class="orb-label">DATA ASET</span>
+                                </button>
+
+                                <!-- 3. WARISAN (Submenu: Pengajuan Pencairan) -->
+                                <button type="button" data-page="pembagian-warisan" data-sub="pengajuan-pencairan" data-sub-label="Pengajuan Pencairan" class="orbital-item penta-3">
+                                    <span class="orb-circle"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+                                    <span class="orb-label">WARISAN</span>
+                                </button>
+
+                                <!-- 4. HUKUM & REGULASI (Submenu: Dokumen Resmi) -->
+                                <button type="button" data-page="hukum" data-sub="dokumen-resmi" data-sub-label="Dokumen Resmi" class="orbital-item penta-4">
+                                    <span class="orb-circle"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span>
+                                    <span class="orb-label">HUKUM &amp; REGULASI</span>
+                                </button>
+
+                                <!-- 5. KOTAK SANGGAHAN -->
+                                <button type="button" data-page="laporan" class="orbital-item penta-5">
+                                    <span class="orb-circle"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></span>
+                                    <span class="orb-label">KOTAK SANGGAHAN</span>
+                                </button>
+                            </nav>
+
+                            <!-- Panel Ekspansi Submenu (Hanya muncul saat menu induk diklik) -->
+                            <div id="orbital-submenu-panel" class="orbital-submenu" hidden aria-live="polite">
+                                <span id="sub-parent-name" class="sub-kicker">MENU</span>
+                                <div class="sub-actions">
+                                    <button type="button" id="sub-btn-main" class="btn-gold">Buka Halaman Utama</button>
+                                    <button type="button" id="sub-btn-child" class="btn-glass-pill">Buka Submenu</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+<!-- [4B] HALAMAN RINGKASAN BERANDA -->
+            <section class="page" id="page-ringkasan-beranda" aria-labelledby="h-ringkasan-beranda" hidden>
+                <div class="page-head">
+                    <div>
+                        <h1 id="h-ringkasan-beranda">Ringkasan Beranda</h1>
+                        <p>Ikhtisar valuasi aset, jumlah inventaris, ahli waris, dan status keamanan portal.</p>
+                    </div> 
+                </div>             
 
                     <!-- 4a. Empat kartu ringkasan -->
                     <div class="stat-row">
@@ -134,7 +179,7 @@
                             <span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span>
                             <div>
                                 <p class="stat-label">Total Valuasi Aset</p>
-                                <p class="stat-number">Rp 12.500.000.000</p>
+                                <p class="stat-number" id="stat-valuasi">-</p>
                                 <p class="stat-desc">Tanah, properti, emas, pusaka, dan saham keluarga.</p>
                             </div>
                         </article>
@@ -150,8 +195,8 @@
                             <span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
                             <div>
                                 <p class="stat-label">Ahli Waris</p>
-                                <p class="stat-number">5 Orang</p>
-                                <p class="stat-desc">Anak almarhum Kakek &amp; almarhumah Nenek.</p>
+                                <p class="stat-number" id="stat-ahli-waris">-</p>
+                                <p class="stat-desc" id="stat-ahli-desc">Ahli waris aktif terdata.</p>
                             </div>
                         </article>
                         <article class="stat">
@@ -163,17 +208,22 @@
                             </div>
                         </article>
                     </div>
-
-                    <!-- 4b. Grafik tren -->
+                    
+                   <!-- 4b. Grafik tren & konversi USD -->
                     <section class="card" aria-labelledby="h-tren">
                         <div class="card-head">
                             <div>
-                                <h2 id="h-tren">Tren Valuasi Aset Keluarga (5 Tahun ke Belakang &amp; Proyeksi)</h2>
-                                <p class="stat-desc">Grafik fluktuasi harga tanah, properti, dan barang pusaka lintas tahun.</p>
+                                <h2 id="h-tren">Pemantauan Nilai Jual Aset Keluarga</h2>
+                                <p class="stat-desc" id="ket-grafik">
+                                    Sumber: Estimasi Valuasi Internal Keluarga (Indonesia) • Rentang: Tahunan (2021–2027) •
+                                    <strong id="kurs-usd-idr">Memuat kurs USD...</strong> (Total ≈ <strong id="valuasi-usd">-</strong>)
+                                </p>
                             </div>
-                            <div class="tabs" role="group" aria-label="Rentang data grafik">
-                                <button type="button" class="chip active" data-rentang="semua" aria-pressed="true">Dengan Proyeksi</button>
-                                <button type="button" class="chip" data-rentang="aktual" aria-pressed="false">Aktual</button>
+                            <div class="tabs" role="group" aria-label="Pilih kategori aset grafik">
+                                <button type="button" class="chip active" data-aset-grafik="total" aria-pressed="true">Total Aset</button>
+                                <button type="button" class="chip" data-aset-grafik="emas" aria-pressed="false">Emas</button>
+                                <button type="button" class="chip" data-aset-grafik="properti" aria-pressed="false">Properti</button>
+                                <button type="button" class="chip" data-aset-grafik="saham" aria-pressed="false">Saham</button>
                             </div>
                         </div>
                         <div class="chart-box">
@@ -264,10 +314,15 @@
                                     </select>
                                     <small id="error-kondisi" class="error"></small>
                                 </div>
-                                <div class="form-group">
+                               <div class="form-group">
                                     <label for="tanggal">Tanggal Perolehan:</label>
                                     <input type="date" id="tanggal" name="tanggal" required>
                                     <small id="error-tanggal" class="error"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nilai_estimasi">Estimasi Nilai Pasar (Rp):</label>
+                                    <input type="number" id="nilai_estimasi" name="nilai_estimasi" min="0" step="1000" placeholder="Contoh: 250000000">
+                                    <small id="error-nilai_estimasi" class="error"></small>
                                 </div>
                             </div>
                             <button type="submit" class="btn-primary">Simpan Data Aset</button>
@@ -296,12 +351,17 @@
                     </section>
                 </section>
 
-                <!-- [6] HALAMAN RIWAYAT PENGELOLAAN -->
+               <!-- [6] HALAMAN RIWAYAT PENGELOLAAN -->
                 <section class="page" id="page-riwayat" aria-labelledby="h-riwayat" hidden>
                     <div class="page-head">
                         <div>
                             <h1 id="h-riwayat">Riwayat Pengelolaan</h1>
-                            <p>Daftar aktivitas pengelolaan aset pusaka keluarga.</p>
+                            <p>Daftar aktivitas pengelolaan aset pusaka keluarga berdasarkan periode mingguan.</p>
+                        </div>
+                        <div class="tabs" role="group" aria-label="Filter periode aktivitas">
+                            <button type="button" class="chip active" data-minggu="semua" aria-pressed="true">Semua</button>
+                            <button type="button" class="chip" data-minggu="minggu-ini" aria-pressed="false">Minggu Ini</button>
+                            <button type="button" class="chip" data-minggu="minggu-lalu" aria-pressed="false">Minggu Lalu</button>
                         </div>
                     </div>
 
@@ -316,37 +376,25 @@
                         </div>
                     </section>
 
-                    <section class="card" aria-labelledby="h-warisan">
-                        <h2 id="h-warisan">Rincian Pembagian Warisan (Kasus Almarhum Kakek &amp; Almarhumah Nenek)</h2>
-                        <p class="stat-desc">Harta peninggalan lintas generasi yang belum terbagi dan teridentifikasi menjadi objek sengketa:</p>
-                        <div class="share-bars">
-                            <div class="bar-item">
-                                <span>Almarhum Kakek &amp; Almarhumah Nenek (Punya Harta Bersama Belum Terbagi) - 30%</span>
-                                <div class="progress-bar"><div class="fill merah" style="width: 30%;"></div></div>
+                   <section class="card" aria-labelledby="h-warisan">
+                        <div class="card-head">
+                            <div>
+                                <h2 id="h-warisan"> Ringkasan Distribusi Aset Terdaftar<button type="button" class="info-tip tip-left" aria-label="Penjelasan Ringkasan Distribusi" data-tip="Menampilkan simulasi estimasi pembagian aset terdaftar berdasarkan ahli waris aktif (atau 5 slot standar sementara jika ahli waris resmi belum diisi) mengacu KUHPerdata Pasal 852 / KHI." onclick="event.preventDefault(); this.focus();">i</button></h2>
+                                <p class="stat-desc" id="ringkasan-waris-aset">Memuat total aset terdaftar...</p>
                             </div>
-                            <div class="bar-item">
-                                <span>Ahli Waris 1 (Anak Pertama) - 14%</span>
-                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
-                            </div>
-                            <div class="bar-item">
-                                <span>Ahli Waris 2 (Anak Kedua) - 14%</span>
-                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
-                            </div>
-                            <div class="bar-item">
-                                <span>Ahli Waris 3 (Anak Ketiga) - 14%</span>
-                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
-                            </div>
-                            <div class="bar-item">
-                                <span>Ahli Waris 4 (Anak Keempat) - 14%</span>
-                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
-                            </div>
-                            <div class="bar-item">
-                                <span>Ahli Waris 5 (Anak Kelima) - 14%</span>
-                                <div class="progress-bar"><div class="fill" style="width: 14%;"></div></div>
+                            <div class="tabs" role="group" aria-label="Pilih dasar hukum distribusi">
+                                <button type="button" class="chip active" data-hukum-riwayat="perdata" aria-pressed="true">KUHPerdata</button>
+                                <button type="button" class="chip" data-hukum-riwayat="islam" aria-pressed="false">Hukum Islam (KHI)</button>
+                                <a href="#pembagian-warisan" class="btn-link">Simulasi Lengkap →</a>
                             </div>
                         </div>
+                        <div id="daftar-porsi-dinamis" class="share-bars-glass"></div>
+                        <p class="legal-note-subtle">
+                            Mengacu pada hukum waris yang berlaku di Indonesia: <strong>KUHPerdata (Pasal 852 — sama rata)</strong> atau <strong>Kompilasi Hukum Islam / KHI (Pasal 176 — rasio 2:1, atau musyawarah Pasal 183)</strong>. Penetapan sah tetap memerlukan akta Notaris / Pengadilan berwenang.
+                        </p>
                     </section>
                 </section>
+
 
                 <!-- [7] HALAMAN LAPORAN -->
                 <section class="page" id="page-laporan" aria-labelledby="h-laporan" hidden>
@@ -411,110 +459,552 @@
                                 </thead>
                                 <tbody id="tabel-laporan"></tbody>
                             </table>
+                            <div class="card" id="card-pendaftaran-anggota" hidden style="margin-top: 1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+                        <div>
+                            <h2 style="margin:0;">Antrean Pendaftaran Akun Anggota Baru</h2>
+                            <p class="auth-sub" style="margin:0.25rem 0 0;">Calon anggota yang mendaftar harus disetujui Kepala Keluarga lalu diverifikasi Notaris sebelum bisa login.</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TANGGAL</th>
+                                    <th>CALON PEWARIS</th>
+                                    <th>EMAIL &amp; GENDER</th>
+                                    <th>STATUS</th>
+                                    <th>AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-pendaftaran-anggota">
+                                <tr><td colspan="5" class="kosong">Memuat data pendaftaran...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
                         </div>
                     </section>
                 </section>
 
-                <!-- [8] HALAMAN HUKUM & REGULASI -->
+              <!-- [8] HALAMAN HUKUM & REGULASI -->
                 <section class="page" id="page-hukum" aria-labelledby="h-hukum" hidden>
                     <div class="page-head">
                         <div>
                             <h1 id="h-hukum">Hukum &amp; Regulasi</h1>
-                            <p>Akses informasi hukum dan regulasi negara Indonesia terkait warisan dan aset.</p>
+                            <p>Pilih dasar hukum yang ingin dipelajari: Hukum Negara Indonesia atau Hukum Agama Islam (KHI/Faraid).</p>
                         </div>
                     </div>
 
-                    <section id="panel-regulasi" class="card" aria-labelledby="h-form-reg" hidden>
-                        <h2 id="h-form-reg">Tambah Regulasi</h2>
-                        <p class="stat-desc">Masukkan hukum negara Indonesia (undang-undang, peraturan pemerintah, dan sejenisnya).</p>
-                        <form id="form-regulasi" novalidate>
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="reg-jenis">Jenis:</label>
-                                    <select id="reg-jenis">
-                                        <option value="">Pilih jenis...</option>
-                                        <option>Undang-Undang</option>
-                                        <option>Peraturan Pemerintah</option>
-                                        <option>Peraturan Presiden</option>
-                                        <option>Peraturan Menteri</option>
-                                        <option>Peraturan Daerah</option>
-                                        <option>Putusan Pengadilan</option>
-                                    </select>
-                                    <small id="error-reg-jenis" class="error"></small>
+                    <!-- Tampilan Awal: 2 Kotak Kategori Utama -->
+                    <div id="hukum-kategori-grid" class="hukum-kategori-grid">
+                        <article class="hukum-kategori-card" data-buka-kategori="negara" role="button" tabindex="0">
+                            <div class="hukum-kat-icon negara" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2.5 2.5 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2.5 2.5 0 0 1-4 0z"/><path d="M8 21h8"/>
+                                </svg>
+                            </div>
+                            <div class="hukum-kat-body">
+                                <span class="chip-status info" id="jumlah-hukum-negara">0 Regulasi</span>
+                                <h2>Hukum Negara</h2>
+                                <p>Informasi hukum waris berdasarkan peraturan perundang-undangan Indonesia (KUHPerdata, Perkawinan, Agraria, Pertanahan, &amp; Jabatan Notaris).</p>
+                            </div>
+                            <span class="btn-kat-buka">Buka Materi Hukum Negara →</span>
+                        </article>
+
+                        <article class="hukum-kategori-card" data-buka-kategori="islam" role="button" tabindex="0">
+                            <div class="hukum-kat-icon islam" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                                </svg>
+                            </div>
+                            <div class="hukum-kat-body">
+                                <span class="chip-status warn" id="jumlah-hukum-islam">0 Regulasi</span>
+                                <h2>Hukum Agama Islam</h2>
+                                <p>Informasi hukum waris berdasarkan ketentuan Islam: Kompilasi Hukum Islam (KHI/Faraid), Al-Qur’an, serta kewenangan Pengadilan Agama.</p>
+                            </div>
+                            <span class="btn-kat-buka">Buka Materi Hukum Islam →</span>
+                        </article>
+                    </div>
+
+                    <!-- Panel Materi Setelah Kategori Dipilih -->
+                    <div id="hukum-materi-panel" hidden>
+                        <div class="hukum-topbar card">
+                            <button type="button" id="btn-kembali-kategori-hukum" class="btn-glass-pill">← Kembali ke Pilihan Hukum</button>
+                            <div class="hukum-topbar-info">
+                                <h2 id="judul-kategori-hukum">Hukum Negara</h2>
+                                <p id="subjudul-kategori-hukum" class="stat-desc"></p>
+                            </div>
+                        </div>
+
+                        <section id="panel-regulasi" class="card" aria-labelledby="h-form-reg" hidden>
+                            <h2 id="h-form-reg">Tambah Regulasi</h2>
+                            <p class="stat-desc">Kelola materi hukum negara Indonesia atau hukum waris Islam (khusus Admin/Notaris).</p>
+                            <form id="form-regulasi" novalidate>
+                                <input type="hidden" id="reg-edit-id" value="">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="reg-kategori">Kategori Hukum:</label>
+                                        <select id="reg-kategori">
+                                            <option value="negara">Hukum Negara</option>
+                                            <option value="islam">Hukum Agama Islam</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="reg-jenis">Jenis Peraturan:</label>
+                                        <select id="reg-jenis">
+                                            <option value="">Pilih jenis...</option>
+                                            <option>Undang-Undang</option>
+                                            <option>Kitab Undang-Undang</option>
+                                            <option>Kompilasi Hukum Islam</option>
+                                            <option>Peraturan Pemerintah</option>
+                                            <option>Peraturan Presiden / Inpres</option>
+                                            <option>Peraturan Menteri</option>
+                                            <option>Putusan Pengadilan</option>
+                                        </select>
+                                        <small id="error-reg-jenis" class="error"></small>
+                                    </div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="reg-judul">Nama / Nomor &amp; Tahun Peraturan:</label>
+                                        <input type="text" id="reg-judul" placeholder="Contoh: UU No. 5 Tahun 1960">
+                                        <small id="error-reg-judul" class="error"></small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="reg-pasal">Pasal / Ketentuan Terkait:</label>
+                                        <input type="text" id="reg-pasal" placeholder="Contoh: Pasal 20–26">
+                                    </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="reg-judul">Nama / Nomor Regulasi:</label>
-                                    <input type="text" id="reg-judul" placeholder="Contoh: UU No. 5 Tahun 1960">
-                                    <small id="error-reg-judul" class="error"></small>
+                                    <label for="reg-ringkasan">Ringkasan Isi:</label>
+                                    <textarea id="reg-ringkasan" rows="3" placeholder="Jelaskan ringkasan isi peraturan..."></textarea>
+                                </div>
+                                <div class="aksi-baris">
+                                    <button type="submit" class="btn-primary" id="btn-simpan-regulasi">Simpan Regulasi</button>
+                                    <button type="button" class="btn-ghost" id="btn-batal-regulasi">Batal</button>
+                                </div>
+                            </form>
+                        </section>
+
+                        <div id="daftar-regulasi" class="grid-regulasi"></div>
+
+                        <button type="button" id="ubin-tambah" class="ubin-tambah" aria-expanded="false" aria-controls="panel-regulasi">
+                            <svg class="ic besar" aria-hidden="true"><use href="#i-plus"/></svg>
+                            <span>Tambah Regulasi</span>
+                        </button>
+                    </div>
+                </section>
+
+                
+             <!-- [10] HALAMAN PEMBAGIAN WARISAN -->
+                <section class="page" id="page-pembagian-warisan" aria-labelledby="h-warisan" hidden>
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-warisan">Pembagian Warisan</h1>
+                            <p>Informasi hukum, daftar ahli waris, simulasi perhitungan, serta pengawasan persetujuan keluarga di bawah Notaris.</p>
+                        </div>
+                        <a href="#data-aset" class="btn-gold">Lihat Daftar Aset</a>
+                    </div>
+
+                    <!-- 10a. Ringkasan Data Warisan Aktual -->
+                    <div class="stat-row" id="waris-stat-row">
+                        <article class="stat"><span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span><div><p class="stat-label">Total Nilai Aset</p><p class="stat-number" id="waris-total-nilai">-</p></div></article>
+                        <article class="stat"><span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><div><p class="stat-label">Objek Warisan</p><p class="stat-number" id="waris-jumlah-aset">-</p></div></article>
+                        <article class="stat"><span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><p class="stat-label">Ahli Waris Terdata</p><p class="stat-number" id="waris-jumlah-ahli">-</p></div></article>
+                        <article class="stat"><span class="stat-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><p class="stat-label">Verifikasi Dokumen</p><p class="stat-number" id="waris-status-doc">-</p></div></article>
+                    </div>
+
+                    <!-- 10b. Informasi Hukum Terstruktur (2 Tab) -->
+                    <section class="card">
+                        <div class="warisan-tabs" role="tablist" aria-label="Pilih Hukum Waris">
+                            <button type="button" class="warisan-tab active" data-waris-tab="perdata" role="tab" aria-selected="true">Hukum Perdata Indonesia (KUHPerdata)</button>
+                            <button type="button" class="warisan-tab" data-waris-tab="islam" role="tab" aria-selected="false">Hukum Waris Islam (KHI / Faraid)</button>
+                        </div>
+
+                        <!-- Tab 1: Hukum Perdata (KUHPerdata) -->
+                        <div id="waris-panel-perdata" class="waris-panel-perdata active">
+                        <div class="warisan-law-grid">
+                            <div class="warisan-law-card" data-law="perdata-dasar" role="button" tabindex="0">
+                            <strong>Dasar Hukum</strong>
+                            <p>Buku II KUHPerdata (Burgerlijk Wetboek), khususnya Pasal 832–852a.</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="perdata-ketentuan" role="button" tabindex="0">
+                            <strong>Ketentuan Pembagian</strong>
+                            <p>Mengutamakan golongan ahli waris (Golongan I: pasangan sah &amp; keturunan memperoleh bagian sama rata).</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="perdata-syarat" role="button" tabindex="0">
+                            <strong>Syarat &amp; Kondisi Ahli Waris</strong>
+                            <p>Masih hidup saat pewaris wafat, memiliki hubungan darah/perkawinan sah, dan tidak dinyatakan tidak patut mewaris.</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="perdata-faktor" role="button" tabindex="0">
+                            <strong>Faktor Penentu Perhitungan</strong>
+                            <p>Harta bawaan vs harta bersama (gono-gini), keberadaan surat wasiat, dan <em>legitieme portie</em> (bagian mutlak).</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="perdata-metode" role="button" tabindex="0">
+                            <strong>Metode Perhitungan</strong>
+                            <p>Pemisahan harta bersama terlebih dahulu (50% hak pasangan hidup), lalu sisa harta dibagi sesuai porsi golongan.</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="perdata-catatan" role="button" tabindex="0">
+                            <strong>Catatan Hukum</strong>
+                            <p>Penetapan resmi memerlukan Akta Keterangan Hak Waris yang disahkan Notaris atau penetapan Pengadilan Negeri.</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+                        </div>
+                        </div>
+
+                        <!-- Tab 2: Hukum Waris Islam (KHI / Faraid) -->
+                        <div id="waris-panel-islam" class="waris-panel-islam" hidden>
+                        <div class="warisan-law-grid">
+                            <div class="warisan-law-card" data-law="islam-dasar" role="button" tabindex="0">
+                            <strong>Dasar Hukum</strong>
+                            <p>Kompilasi Hukum Islam (Inpres No. 1 Tahun 1991) Buku II Pasal 171–214 &amp; Al-Qur'an Surah An-Nisa.</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="islam-ketentuan" role="button" tabindex="0">
+                            <strong>Ketentuan Pembagian</strong>
+                            <p>Bagian pasti (<em>Ashabul Furud</em>) dan sisa (<em>Asabah</em>); rasio anak laki-laki dan perempuan 2:1 (Pasal 176 KHI).</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="islam-syarat" role="button" tabindex="0">
+                            <strong>Syarat &amp; Kondisi Ahli Waris</strong>
+                            <p>Beragama Islam, masih hidup saat pewaris wafat, memiliki hubungan nasab/perkawinan sah, dan tidak terhalang (<em>mahjub</em>/pembunuhan).</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="islam-faktor" role="button" tabindex="0">
+                            <strong>Faktor Penentu Perhitungan</strong>
+                            <p>Pelunasan biaya pengurusan jenazah &amp; utang pewaris, wasiat (maksimal 1/3 harta), serta komposisi jenis kelamin ahli waris.</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="islam-metode" role="button" tabindex="0">
+                            <strong>Metode Perhitungan</strong>
+                            <p>Harta bersih dibagi sesuai <em>faraid</em>; dimungkinkan pembagian secara damai/musyawarah setelah masing-masing mengetahui bagiannya (Pasal 183 KHI).</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+
+                            <div class="warisan-law-card" data-law="islam-catatan" role="button" tabindex="0">
+                            <strong>Catatan Hukum</strong>
+                            <p>Sengketa dan penetapan ahli waris bagi warga Muslim menjadi kewenangan absolut Pengadilan Agama (UU No. 3 Tahun 2006).</p>
+                            <span class="law-card-hint">Klik untuk sumber &amp; detail pasal →</span>
+                            </div>
+                        </div>
+                        </div>
+                    </section>
+
+                    <!-- 10c. Daftar Ahli Waris & Kontrol Admin/Notaris -->
+                    <section class="card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Daftar Ahli Waris Terdata</h2>
+                                <p class="stat-desc">Detail dokumen pribadi hanya ditampilkan kepada Admin (Notaris) dan Kepala Keluarga.</p>
+                            </div>
+                            <div id="admin-waris-controls" class="tabs" hidden>
+                                <button type="button" id="btn-ajukan-ahli-waris" class="btn-gold">+ Ajukan Tambah Ahli Waris</button>
+                            </div>
+                        </div>
+
+                        <!-- Form Pengajuan Perubahan Admin (Tersembunyi hingga diklik) -->
+                        <form id="form-pengajuan-waris" class="waris-admin-form" hidden>
+                            <h3 id="judul-form-waris">Ajukan Tambah Ahli Waris</h3>
+                            <input type="hidden" id="pw-aksi" value="Tambah">
+                            <input type="hidden" id="pw-id" value="">
+                            <div class="form-grid">
+                                <div class="form-group"><label for="pw-nama">Nama Lengkap</label><input type="text" id="pw-nama" required></div>
+                                <div class="form-group"><label for="pw-hubungan">Hubungan Keluarga</label><input type="text" id="pw-hubungan" placeholder="Anak Kandung / Pasangan" required></div>
+                                <div class="form-group"><label for="pw-gender">Jenis Kelamin</label><select id="pw-gender"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></div>
+                                <div class="form-group"><label for="pw-dokumen">Status Dokumen</label><select id="pw-dokumen"><option value="Lengkap">Lengkap</option><option value="Perlu Verifikasi">Perlu Verifikasi</option><option value="Belum Lengkap">Belum Lengkap</option></select></div>
+                                <div class="form-group">
+                                    <label for="pw-bukti">
+                                        Referensi Bukti Pendukung
+                                        <button type="button" class="info-tip" aria-label="Penjelasan Referensi Bukti Pendukung" data-tip="Tulis nama dokumen beserta nomor suratnya (bukan upload file). Contoh: KK No. 3201012345670001 atau Akta Lahir No. 474.1/123/2005." onclick="event.preventDefault(); this.focus();">i</button>
+                                    </label>
+                                    <input type="text" id="pw-bukti" placeholder="Contoh: KK No. 3201... / Akta Lahir No. ...">
+                                </div>
+                                <div class="form-group"><label for="pw-alasan">Alasan Perubahan (wajib)</label><input type="text" id="pw-alasan" placeholder="Jelaskan alasan pengajuan..." required></div>
+                            </div>
+                            <div class="tabs">
+                                <button type="submit" class="btn-primary">Kirim ke Persetujuan Kepala Keluarga</button>
+                                <button type="button" id="btn-batal-pw" class="btn-ghost">Batal</button>
+                            </div>
+                        </form>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nama Ahli Waris</th>
+                                        <th>Hubungan Keluarga</th>
+                                        <th>Status Dokumen</th>
+                                        <th>Status Verifikasi</th>
+                                        <th>Keterangan</th>
+                                        <th id="th-aksi-waris" hidden>Aksi Admin</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabel-ahli-waris"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- 10d. Simulasi Pembagian & Grafik Distribusi -->
+                    <section class="card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Simulasi Pembagian Estimasi</h2>
+                                <p class="stat-desc" id="ket-simulasi-waris">Mengikuti tab hukum yang dipilih di atas berdasarkan ahli waris aktif terdata.</p>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>Ahli Waris</th><th>Persentase</th><th>Estimasi Nominal</th></tr></thead>
+                                    <tbody id="tabel-simulasi-waris"></tbody>
+                                </table>
+                            </div>
+                            <div class="chart-box"><canvas id="grafik-waris-simulasi" aria-label="Grafik simulasi pembagian warisan"></canvas></div>
+                        </div>
+                        <p class="legal-note-subtle">
+                            <strong>Disclaimer Simulasi:</strong> Hasil di atas adalah simulasi perhitungan awal berdasarkan data terinput dan tidak menggantikan penetapan hak waris resmi dari Notaris atau Pengadilan.
+                        </p>
+                    </section>
+
+                    <!-- 10e. Panel Persetujuan Kepala Keluarga & Riwayat Perubahan (Khusus Admin & Kepala Keluarga) -->
+                    <section class="card" id="panel-persetujuan-waris" hidden>
+                        <div class="card-head">
+                            <div>
+                                <h2>Permintaan Persetujuan Kepala Keluarga <span id="badge-notif-waris" class="chip-status warn" hidden>0 Menunggu</span></h2>
+                                <p class="stat-desc">Perubahan data oleh Admin memerlukan keputusan Kepala Keluarga. Keputusan administratif tidak menghapus hak waris sah menurut hukum.</p>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Waktu</th><th>Aksi &amp; Alasan</th><th>Bukti</th><th>Status</th><th>Keputusan</th></tr></thead>
+                                <tbody id="tabel-permintaan-waris"></tbody>
+                            </table>
+                        </div>
+                        <h3 style="margin-top:1.25rem;">Riwayat Perubahan Data Ahli Waris</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Waktu</th><th>Aktivitas</th><th>Oleh</th><th>Detail</th></tr></thead>
+                                <tbody id="tabel-riwayat-waris"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+               <!-- [11] HALAMAN PENGAJUAN PENCAIRAN -->
+                <section class="page" id="page-pengajuan-pencairan" aria-labelledby="h-pencairan" hidden>
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-pencairan">Pengajuan Pencairan</h1>
+                            <p>Pengajuan pencairan dana/aset melalui cross-check Notaris sebelum persetujuan Kepala Keluarga.</p>
+                        </div>
+                        <a href="#laporan" class="btn-gold">Buka Kotak Sanggahan</a>
+                    </div>
+
+                    <section class="card" id="card-form-pencairan">
+                        <div class="card-head-inline">
+                            <h2>Formulir Pengajuan Pencairan</h2>
+                            <button type="button" id="btn-info-pencairan" class="btn-info-icon" title="Panduan & Alur Pengajuan Pencairan" aria-label="Informasi cara mengajukan pencairan">
+                                <span aria-hidden="true">i</span>
+                            </button>
+                        </div>
+
+                        <form id="form-pencairan-ui">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="pencairan-jalur">Jalur Pengajuan:</label>
+                                    <select id="pencairan-jalur">
+                                        <option value="Normal">Jalur Normal</option>
+                                        <option value="Darurat">Jalur Darurat (Mendesak)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pencairan-aset">Nama Aset / Keperluan Pencairan:</label>
+                                    <input type="text" id="pencairan-aset" placeholder="Contoh: Dana Pemeliharaan Ruko" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pencairan-rekening">Rekening Bank Tujuan (Opsional):</label>
+                                    <input type="text" id="pencairan-rekening" placeholder="Contoh: BCA 1234567890 a.n. Budi">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="reg-ringkasan">Ringkasan (opsional):</label>
-                                <textarea id="reg-ringkasan" rows="3"></textarea>
+                                <label for="pencairan-alasan">Keterangan Keperluan:</label>
+                                <textarea id="pencairan-alasan" rows="3" placeholder="Jelaskan keperluan pencairan secara rinci..." required></textarea>
                             </div>
-                            <button type="submit" class="btn-primary">Simpan Regulasi</button>
+                            <button type="submit" class="btn-primary">Ajukan ke Notaris</button>
+                            <p id="status-pencairan-ui" class="stat-desc" style="margin-top:0.75rem;"></p>
                         </form>
                     </section>
 
-                    <div id="daftar-regulasi" class="grid-regulasi"></div>
-
-                    <button type="button" id="ubin-tambah" class="ubin-tambah" aria-expanded="false" aria-controls="panel-regulasi">
-                        <svg class="ic besar" aria-hidden="true"><use href="#i-plus"/></svg>
-                        <span>Tambah Regulasi</span>
-                    </button>
-                </section>
-
-                <!-- [9] HALAMAN PENGATURAN -->
-                <section class="page" id="page-pengaturan" aria-labelledby="h-pengaturan" hidden>
-                    <div class="page-head">
-                        <div>
-                            <h1 id="h-pengaturan">Pengaturan</h1>
-                            <p>Kelola preferensi dan lihat informasi sesi Anda.</p>
+                   <section class="card">
+                        <div class="card-head-inline" style="flex-direction:column;align-items:flex-start;gap:6px;">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <h2>Riwayat &amp; Antrean Cross-Check Pencairan</h2>
+                                <button type="button" class="btn-info-icon" data-buka-info-pencairan title="Panduan & Alur Pengajuan Pencairan" aria-label="Informasi cara mengajukan pencairan">
+                                    <span aria-hidden="true">i</span>
+                                </button>
+                            </div>
+                            <p class="stat-desc" style="margin:0;">Setiap pengajuan diperiksa lebih dulu oleh Admin (Notaris) untuk mencegah penipuan sebelum diteruskan ke Kepala Keluarga.</p>
                         </div>
-                    </div>
-
-                    <div class="grid-2">
-                        <section class="card" aria-labelledby="h-sesi">
-                            <h2 id="h-sesi">Informasi Sesi</h2>
-                            <dl class="profil">
-                                <dt>Peran aktif</dt><dd id="info-peran">-</dd>
-                                <dt>Jenis sesi</dt><dd id="info-mode">-</dd>
-                            </dl>
-                        </section>
-
-                        <section class="card" aria-labelledby="h-keamanan">
-                            <h2 id="h-keamanan">Status Keamanan Akun</h2>
-                            <ul class="list-polos">
-                                <li>Metode Login: Terverifikasi (PIN Unik Aktif)</li>
-                                <li>Hak Edit: <strong class="restricted">Terkunci (Hanya Notaris atas Izin)</strong></li>
-                            </ul>
-                        </section>
-                    </div>
-
-                    <section class="card" aria-labelledby="h-api">
-                        <h2 id="h-api">Integrasi REST API (Data Pengguna / Ahli Waris Eksternal)</h2>
-                        <p class="stat-desc">Mengambil data secara asynchronous menggunakan Fetch, JSON, dan async/await.</p>
-                        <div class="aksi-baris">
-                            <button id="btn-load-api" type="button" class="btn-primary">Muat Data API</button>
-                            <button id="btn-retry" type="button" class="btn-ghost" style="display: none;">Coba Lagi (Retry)</button>
+                        <div class="tabel-bungkus">
+                            <table class="tabel-warisan">
+                                <thead>
+                                    <tr>
+                                        <th>Waktu &amp; Pemohon</th>
+                                        <th>Jalur &amp; Tujuan</th>
+                                        <th>Keterangan</th>
+                                        <th>Status Alur</th>
+                                        <th>Catatan / Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabel-pencairan-body"></tbody>
+                            </table>
                         </div>
-                        <p id="api-message"></p>
-                        <ul id="api-output" class="list-polos"></ul>
                     </section>
                 </section>
 
-            </main>
+                <!-- [12] HALAMAN DOKUMEN RESMI -->
+                <section class="page" id="page-dokumen-resmi" aria-labelledby="h-dokumen" hidden>
+                    <div class="page-head">
+                        <div>
+                            <h1 id="h-dokumen">Dashboard Dokumen Resmi</h1>
+                            <p id="sub-dokumen-role">Pusat kendali dokumen, arsip Surat Pengantar, verifikasi Notaris, dan persetujuan keluarga.</p>
+                        </div>
+                       <div class="tabs">
+                            <button type="button" id="btn-tambah-arsip-doc" class="btn-primary" hidden>+ Catat Arsip Surat</button>
+                            <button type="button" id="btn-dokumen-terbit" class="btn-gold">Dokumen Siap Terbit</button>
+                        </div>
+                    </div>
 
-            <!-- FOOTER -->
-            <footer>
-                <p>&copy; 2026 PASTIKAN - Portal Warisan &amp; Aset Pusaka Keluarga. Dilindungi Undang-Undang Pengelolaan Aset.</p>
-                <a href="https://github.com" target="_blank" rel="noopener" aria-label="Tautan menuju repositori GitHub portal warisan">
-                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22'></path></svg>" alt=""> Repositori GitHub Proyek
-                </a>
-            </footer>
+                    <dialog id="dialog-pilih-dokumen" class="glass-dialog" aria-labelledby="h-pilih-doc">
+                        <h3 id="h-pilih-doc">Dokumen Siap Terbit</h3>
+                        <p class="stat-desc">Daftar dokumen yang sudah disetujui / terbit dan siap diunduh.</p>
+                        <div id="list-pilih-dokumen" style="margin:12px 0;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;"></div>
+                        <div class="tabs" style="justify-content:flex-end;">
+                            <button type="button" id="btn-tutup-pilih-doc" class="btn-ghost">Tutup</button>
+                        </div>
+                    </dialog>
 
-        </div>
-    </div>
+                    <!-- Pesan jika belum login -->
+                    <div id="dash-doc-guest" class="card" hidden>
+                        <div class="doc-empty-state">
+                            <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="8" width="36" height="48" rx="6"/><path d="M24 22h16M24 32h16M24 42h10"/></svg>
+                            <h3>Silakan Login Terlebih Dahulu</h3>
+                            <p class="stat-desc">Dokumen resmi hanya ditampilkan sesuai peran akun Anda (Admin/Notaris, Kepala Keluarga, atau Anggota Keluarga).</p>
+                        </div>
+                    </div>
+
+                    <!-- Konten Utama Role Login -->
+                    <div id="dash-doc-main" class="dash-role-wrap" hidden>
+                        <!-- 4 Kartu Ringkasan Jumlah Dokumen Berdasarkan Status -->
+                        <div class="stat-row">
+                            <article class="stat"><span class="stat-ic"><svg class="ic"><use href="#i-clock"/></svg></span><div><p class="stat-label">Menunggu Pemeriksaan</p><p class="stat-number" id="doc-stat-periksa">0</p></div></article>
+                            <article class="stat"><span class="stat-ic"><svg class="ic"><use href="#i-users"/></svg></span><div><p class="stat-label">Menunggu Kepala Keluarga</p><p class="stat-number" id="doc-stat-kepala">0</p></div></article>
+                            <article class="stat"><span class="stat-ic"><svg class="ic"><use href="#i-check"/></svg></span><div><p class="stat-label">Disetujui / Siap Surat</p><p class="stat-number" id="doc-stat-setuju">0</p></div></article>
+                            <article class="stat"><span class="stat-ic"><svg class="ic"><use href="#i-file"/></svg></span><div><p class="stat-label">Surat Pengantar Terbit</p><p class="stat-number" id="doc-stat-terbit">0</p></div></article>
+                        </div>
+
+                        <!-- Form Catat Arsip Surat (Khusus Admin/Notaris) -->
+                        <section id="panel-tambah-arsip-doc" class="card" hidden>
+                            <h2>Catat Arsip Surat Masuk / Keluar (Khusus Notaris)</h2>
+                            <form id="form-arsip-doc">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="arsip-arah">Arah Dokumen</label>
+                                        <select id="arsip-arah"><option value="Surat Keluar">Surat Keluar</option><option value="Surat Masuk">Surat Masuk</option></select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="arsip-jenis">Jenis Dokumen</label>
+                                        <input type="text" id="arsip-jenis" placeholder="Contoh: Surat Pengantar / Akta Waris" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="arsip-nomor">Nomor Surat (Opsional)</label>
+                                        <input type="text" id="arsip-nomor" placeholder="Contoh: SP-WARIS/2026/001">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="arsip-visibilitas">Hak Akses Tampil</label>
+                                        <select id="arsip-visibilitas">
+                                            <option value="Semua">Semua Role</option>
+                                            <option value="Kepala & Notaris">Kepala Keluarga &amp; Notaris</option>
+                                            <option value="Khusus Notaris">Khusus Notaris</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="arsip-judul">Nama / Judul Dokumen</label>
+                                    <input type="text" id="arsip-judul" placeholder="Judul dokumen resmi..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="arsip-ringkasan">Ringkasan / Catatan Verifikasi</label>
+                                    <textarea id="arsip-ringkasan" rows="2" placeholder="Keterangan dokumen..."></textarea>
+                                </div>
+                                <div class="tabs">
+                                    <button type="submit" class="btn-primary">Simpan ke Arsip</button>
+                                    <button type="button" id="btn-batal-arsip-doc" class="btn-ghost">Batal</button>
+                                </div>
+                            </form>
+                        </section>
+
+                        <!-- Pencarian & Filter Status -->
+                        <section class="card">
+                            <div class="doc-toolbar">
+                                <div class="form-group" style="margin:0;flex:1;min-width:220px;">
+                                    <label for="doc-search-input" class="sr-only">Cari dokumen atau pemohon</label>
+                                    <input type="search" id="doc-search-input" placeholder="Cari nama dokumen, nomor surat, atau pemohon...">
+                                </div>
+                                <div class="tabs" role="group" aria-label="Filter status dokumen">
+                                    <button type="button" class="chip active" data-doc-filter="semua" aria-pressed="true">Semua</button>
+                                    <button type="button" class="chip" data-doc-filter="periksa" aria-pressed="false">Menunggu Pemeriksaan</button>
+                                    <button type="button" class="chip" data-doc-filter="kepala" aria-pressed="false">Menunggu Kepala</button>
+                                    <button type="button" class="chip" data-doc-filter="setuju" aria-pressed="false">Disetujui</button>
+                                    <button type="button" class="chip" data-doc-filter="terbit" aria-pressed="false">Terbit</button>
+                                </div>
+                            </div>
+
+                            <!-- Tabel Dokumen Resmi -->
+                            <div class="tabel-bungkus" style="margin-top:16px;">
+                                <table class="tabel-warisan">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Dokumen</th>
+                                            <th>Pemohon</th>
+                                            <th>Tanggal</th>
+                                            <th>Status</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="doc-tabel-body"></tbody>
+                                </table>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div id="doc-empty-state" class="doc-empty-state" hidden>
+                                <svg viewBox="0 0 80 80" width="68" height="68" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <rect x="18" y="10" width="44" height="58" rx="8"/>
+                                    <path d="M28 26h24M28 38h24M28 50h14"/>
+                                    <circle cx="56" cy="56" r="12" fill="var(--surface, #fff)"/>
+                                    <path d="M52 56h8M56 52v8"/>
+                                </svg>
+                                <h3>Belum ada dokumen</h3>
+                                <p id="doc-empty-desc" class="stat-desc">Belum ada dokumen atau pengajuan Surat Pengantar yang sesuai filter saat ini.</p>
+                            </div>
+                        </section>
+                    </div>
+                </section>
 
     <!-- [10] POP UP PILIHAN PERAN -->
     <dialog id="dialog-peran" class="popup" aria-labelledby="judul-peran">
@@ -545,6 +1035,74 @@
         <p id="pesan-isi" class="popup-teks"></p>
         <button type="button" class="btn-primary" data-tutup>Tutup</button>
     </dialog>
+    <dialog id="dialog-hukum" class="popup popup-hukum glass-dialog" aria-labelledby="hukum-judul">
+            <div class="hukum-modal-head">
+                <span id="hukum-badge" class="hukum-badge">Dasar Hukum</span>
+                <h2 id="hukum-judul"></h2>
+            </div>
+            <div class="hukum-modal-body">
+                <div class="hukum-box">
+                    <strong>Sumber &amp; Dasar Peraturan</strong>
+                    <p id="hukum-sumber"></p>
+                </div>
+                <div class="hukum-box">
+                    <strong>Penjelasan &amp; Ketentuan Pokok</strong>
+                    <p id="hukum-isi"></p>
+                </div>
+                <div class="hukum-box hukum-box-aksen">
+                    <strong>Keterkaitan dengan Pembagian Waris di PASTIKAN</strong>
+                    <p id="hukum-kaitan"></p>
+                </div>
+            </div>
+            <div class="hukum-modal-foot">
+                <button type="button" class="btn-primary" id="btn-tutup-hukum">Tutup</button>
+            </div>
+        </dialog>
+
+        <dialog id="dialog-info-pencairan" class="popup popup-hukum glass-dialog" aria-labelledby="info-pencairan-judul">
+        <dialog id="dialog-detail-dokumen" class="popup popup-hukum glass-dialog" aria-labelledby="doc-modal-judul">
+        <div class="hukum-modal-head">
+            <span id="doc-modal-badge" class="hukum-badge">Dokumen Resmi</span>
+            <h2 id="doc-modal-judul">Detail Dokumen</h2>
+        </div>
+        <div class="hukum-modal-body">
+            <div class="hukum-box">
+                <strong>Informasi Dokumen</strong>
+                <p id="doc-modal-info"></p>
+            </div>
+            <div class="hukum-box">
+                <strong>Riwayat Verifikasi &amp; Catatan</strong>
+                <p id="doc-modal-riwayat"></p>
+            </div>
+        </div>
+        <div class="hukum-modal-foot" style="gap:10px;">
+            <button type="button" class="btn-gold" id="btn-cetak-doc-modal">Cetak Surat</button>
+            <button type="button" class="btn-primary" id="btn-tutup-doc-modal">Tutup</button>
+        </div>
+    </dialog>
+            <div class="hukum-modal-head">
+            <span class="hukum-badge">Panduan Resmi</span>
+            <h2 id="info-pencairan-judul">Alur &amp; Cara Pengajuan Pencairan</h2>
+        </div>
+        <div class="hukum-modal-body">
+            <div class="hukum-box">
+                <strong>1. Pilih Jalur Pengajuan (Normal / Darurat)</strong>
+                <p>Gunakan <strong>Jalur Normal</strong> untuk kebutuhan rutin atau pemeliharaan aset keluarga. Gunakan <strong>Jalur Darurat</strong> hanya untuk kondisi medis atau keadaan mendesak yang disertai alasan jelas.</p>
+            </div>
+            <div class="hukum-box">
+                <strong>2. Cross-Check Admin (Notaris) — Pencegahan Penipuan</strong>
+                <p>Setiap pengajuan masuk terlebih dahulu ke <strong>Admin (Notaris)</strong> untuk dilakukan cross-check keaslian pemohon, kesesuaian rekening/aset tujuan, serta verifikasi bahwa pengajuan bukan upaya penipuan atau penyalahgunaan wewenang.</p>
+            </div>
+            <div class="hukum-box hukum-box-aksen">
+                <strong>3. Persetujuan Akhir Kepala Keluarga</strong>
+                <p>Hanya pengajuan yang telah <strong>lolos cross-check Notaris</strong> yang diteruskan ke <strong>Kepala Keluarga</strong> untuk disetujui atau ditolak.</p>
+            </div>
+        </div>
+        <div class="hukum-modal-foot">
+            <button type="button" class="btn-primary" id="btn-tutup-info-pencairan">Mengerti</button>
+        </div>
+    </dialog>
+
 
     <!-- [12] POP UP KONFIRMASI -->
     <dialog id="dialog-konfirmasi" class="popup" aria-labelledby="konfirmasi-judul">
@@ -582,8 +1140,172 @@
         </div>
     </div>
 
+<!-- OVERLAY TRANSISI CIRCULAR REVEAL -->
+<!-- TOMBOL MELAYANG ORBITAL (Tampil di semua halaman selain Beranda) -->
+    <button type="button" id="floating-orbital-btn" class="floating-orbital-btn" hidden aria-label="Buka Orbital Menu">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.5"/><circle cx="19" cy="9" r="1.5"/><circle cx="17" cy="18" r="1.5"/><circle cx="7" cy="18" r="1.5"/><circle cx="5" cy="9" r="1.5"/></svg>
+    </button>
+
+    <!-- OVERLAY ORBITAL GLOBAL (Saat tombol melayang ditekan di halaman lain) -->
+    <div id="orbital-overlay" class="orbital-overlay" hidden aria-modal="true" role="dialog" aria-label="Navigasi Orbital">
+        <button type="button" id="orbital-overlay-close" class="btn-glass-pill orbital-close-btn">✕ Tutup Menu</button>
+        <div id="orbital-overlay-slot"></div>
+    </div>
+
+    <div id="circular-reveal" class="circular-reveal" aria-hidden="true"></div>
+
+    <!-- PANEL ABOUT WEBSITE INFORMATIF -->
+    <dialog id="dialog-about" class="popup lebar glass-dialog" aria-labelledby="about-judul">
+        <h2 id="about-judul">Tentang PASTIKAN</h2>
+        <p class="popup-teks">
+            <strong>PASTIKAN (Pusaka &amp; Aset Keluarga Terintegrasi &amp; Transparan)</strong> adalah portal pengelolaan warisan keluarga yang dirancang untuk menjaga keutuhan aset, transparansi pencatatan, dan kepastian hukum bagi seluruh ahli waris di bawah pengawasan Notaris.
+        </p>
+        <div class="about-grid">
+            <div class="about-box"><strong>Transparansi Terstruktur</strong><p>Setiap perubahan aset, riwayat distribusi, dan sanggahan tercatat berdasarkan peran resmi.</p></div>
+            <div class="about-box"><strong>Keamanan &amp; Verifikasi</strong><p>Akses perubahan data dilindungi autentikasi kata sandi, session server, dan validasi CSRF.</p></div>
+        </div>
+        <button type="button" class="btn-gold" data-tutup>Tutup Informasi</button>
+    </dialog>
+
+
+    <!-- TAHAP 2A: HALAMAN AWAL — PEMILIHAN ROLE (Tampil saat belum login) -->
+    <section id="role-gate" class="role-gate" hidden aria-label="Pilih Jalur Akses Portal">
+        <div class="role-gate-inner">
+            <div class="role-gate-header">
+                <svg class="ic merek-lambang" aria-hidden="true"><use href="#i-lambang"/></svg>
+                <span class="role-gate-kicker">PORTAL WARISAN &amp; ASET PUSAKA KELUARGA</span>
+                <h1 class="role-gate-title">Pilih Jalur Akses Portal</h1>
+                <p class="role-gate-sub">
+                    Silakan pilih jenis akses untuk menuju halaman autentikasi. Hak akses tetap diverifikasi oleh server berdasarkan akun terdaftar.
+                </p>
+            </div>
+
+            <div class="role-circles">
+                <button type="button" class="role-orb" data-jalur="Notaris / Admin">
+                    <span class="role-orb-circle"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                    <strong class="role-orb-title">NOTARIS / ADMIN</strong>
+                    <span class="role-orb-desc">Pengawasan, administrasi, verifikasi, dan pengelolaan portal sesuai kewenangan.</span>
+                </button>
+
+                <button type="button" class="role-orb" data-jalur="Kepala Keluarga">
+                    <span class="role-orb-circle"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+                    <strong class="role-orb-title">KEPALA KELUARGA</strong>
+                    <span class="role-orb-desc">Pengelolaan aset keluarga, informasi warisan, dan persetujuan pengajuan.</span>
+                </button>
+
+                <button type="button" class="role-orb" data-jalur="Anggota Keluarga">
+                    <span class="role-orb-circle"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>
+                    <strong class="role-orb-title">ANGGOTA KELUARGA</strong>
+                    <span class="role-orb-desc">Akses informasi aset, hak waris, dan dokumen sesuai kewenangan.</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- HALAMAN LOGIN & REGISTRASI TERPISAH (LIQUID GLASS + ANIMASI GEMBOK & KUNCI) -->
+    <section id="auth-screen" class="auth-screen" hidden aria-label="Autentikasi Portal PASTIKAN">
+        <button type="button" id="auth-back-role" class="btn-glass-pill auth-back-btn">← Kembali ke Pilihan Role</button>
+        <div class="auth-container">
+            <!-- KIRI: ILUSTRASI GEMBOK & KUNCI -->
+            <div class="auth-visual">
+                <div class="lock-stage" id="lock-stage" data-state="locked">
+                    <!-- Gembok -->
+                    <svg class="padlock-svg" viewBox="0 0 200 220" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/>
+                            </linearGradient>
+                            <linearGradient id="glassBody" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="rgba(139,92,246,0.55)"/><stop offset="100%" stop-color="rgba(30,20,70,0.85)"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="padlock-shackle" d="M62 92 V58 C62 32 138 32 138 58 V92" fill="none" stroke="url(#goldGrad)" stroke-width="14" stroke-linecap="round"/>
+                        <rect x="38" y="88" width="124" height="104" rx="22" fill="url(#glassBody)" stroke="rgba(253,230,138,0.55)" stroke-width="2.5"/>
+                        <circle cx="100" cy="134" r="13" fill="#fde68a"/>
+                        <path d="M95 142 L105 142 L108 164 L92 164 Z" fill="#fde68a"/>
+                    </svg>
+
+                    <!-- Kunci + Gerigi Dinamis + Gantungan Email -->
+                    <div class="key-assembly" id="key-assembly">
+                        <svg class="key-svg" viewBox="0 0 220 70" aria-hidden="true">
+                            <circle cx="34" cy="35" r="20" fill="none" stroke="#fbbf24" stroke-width="7"/>
+                            <rect x="52" y="31" width="125" height="8" rx="4" fill="#fbbf24"/>
+                            <g id="key-teeth"></g>
+                        </svg>
+                        <div class="key-tag" id="key-tag">email@keluarga.id</div>
+                    </div>
+
+                    <div class="star-burst" id="star-burst" aria-hidden="true"></div>
+                </div>
+                <p class="auth-visual-caption" id="auth-visual-caption">
+                    Masukkan kredensial terdaftar untuk membuka brankas portal.
+                </p>
+            </div>
+
+            <!-- KANAN: FORM LOGIN / REGISTRASI -->
+            <div class="auth-panel">
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Login</button>
+                    <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Daftar Akun</button>
+                </div>
+
+                <!-- FORM LOGIN -->
+                <form id="form-login-real" class="auth-form" novalidate>
+                    <span id="auth-role-indicator" class="orbital-pill">Jalur Akses: Portal PASTIKAN</span>
+                    <h2>Masuk ke Portal</h2>
+                    <p class="auth-sub">Semua peran wajib menggunakan email dan kata sandi terverifikasi.</p>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" autocomplete="off" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="login-password" autocomplete="autocomplete="new-password"" placeholder="Masukkan kata sandi" required>
+                            <button type="button" id="toggle-login-pw" class="pw-eye" aria-label="Tampilkan atau sembunyikan password">
+                                <svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="login-error" class="error" role="alert"></p>
+                    <button type="submit" class="btn-gold full">Login</button>
+                    <p class="auth-switch">Belum punya akun? <button type="button" id="link-to-register" class="link-btn">Daftar Akun</button></p>
+                </form>
+
+                <!-- FORM REGISTRASI -->
+                <form id="form-register-real" class="auth-form" hidden novalidate>
+                    <h2>Pendaftaran Anggota</h2>
+                    <p class="auth-sub">Akun baru memerlukan persetujuan Kepala Keluarga dan verifikasi Notaris.</p>
+                    <div class="form-group">
+                        <label for="reg-nama">Nama Lengkap</label>
+                        <input type="text" id="reg-nama" placeholder="Nama lengkap ahli waris" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-gender">Jenis Kelamin (untuk perhitungan Faraid/KHI)</label>
+                        <select id="reg-gender" required>
+                            <option value="">Pilih Jenis Kelamin...</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="Minimal 8 karakter" required>
+                    </div>
+                    <p id="register-status" class="auth-status-msg"></p>
+                    <button type="submit" class="btn-gold full">Kirim Pendaftaran</button>
+                    <p class="auth-switch">Sudah punya akun? <button type="button" id="link-to-login" class="link-btn">Kembali ke Login</button></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
     <!-- [15] PENGHUBUNG JAVASCRIPT -->
-    <script type="module" src="js/app.js"></script>
-    <script type="module" src="js/tampilan.js"></script>
+    <script type="module" src="js/app.js?v=2"></script>
+    <script type="module" src="js/tampilan.js?v=2"></script>
 </body>
 </html>
