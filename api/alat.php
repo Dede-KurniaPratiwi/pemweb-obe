@@ -7,6 +7,15 @@ require_once 'auth.php';
 // sehingga wajib login terlebih dahulu.
 requireLogin(); 
 
+function bacaJsonInput(bool $fallbackPost = false): array {
+    $rawInput = file_get_contents('php://input');
+    $input = json_decode($rawInput, true);
+    if (!is_array($input)) {
+        return $fallbackPost ? $_POST : [];
+    }
+    return $input;
+}
+
 $method = $_SERVER['REQUEST_METHOD'];
 
 try {
@@ -111,11 +120,7 @@ try {
     if ($method === 'POST') {
         requireRole(['admin', 'Notaris']);
 
-        $rawInput = file_get_contents('php://input');
-        $input = json_decode($rawInput, true);
-        if (!is_array($input)) {
-            $input = $_POST;
-        }
+        $input = bacaJsonInput(true);
         requireCsrfToken($input);
 
         $nama = trim((string)($input['nama'] ?? ''));
@@ -164,8 +169,7 @@ try {
             exit;
         }
 
-        $rawInput = file_get_contents('php://input');
-        $input = json_decode($rawInput, true);
+        $input = bacaJsonInput();
         requireCsrfToken(is_array($input) ? $input : null);
 
         $nama = trim((string)($input['nama'] ?? ''));
@@ -218,8 +222,7 @@ try {
     if ($method === 'DELETE') {
         // Hanya role 'admin' / 'Notaris' yang boleh menghapus
         requireRole(['admin', 'Notaris']);
-        $rawInput = file_get_contents('php://input');
-        $input = json_decode($rawInput, true);
+        $input = bacaJsonInput();
         requireCsrfToken(is_array($input) ? $input : null); 
 
         $id = $_GET['id'] ?? null;
